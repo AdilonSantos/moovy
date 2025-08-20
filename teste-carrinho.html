@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Carrinho</title>
+</head>
+<body>
+    <h1>Teste Carrinho</h1>
+    <button onclick="testarCarrinho()">Testar Carrinho</button>
+    <button onclick="limparCarrinho()">Limpar Carrinho</button>
+    <button onclick="verCarrinho()">Ver Carrinho</button>
+    <div id="resultado"></div>
+
+    <script>
+        function testarCarrinho() {
+            const produto = {
+                id: 20,
+                nome: "short",
+                imagem: "1754341049202.jpeg",
+                valor: 150,
+                corSelecionada: "Azul",
+                tamanhoSelecionado: "P",
+                categoria: "Destaque",
+                descricao: "Roupas que destacam sua personalidade.",
+                qtd: 1
+            };
+            
+            let carrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
+            carrinho.push(produto);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            
+            document.getElementById('resultado').innerHTML = 'Produto adicionado!';
+        }
+        
+        function limparCarrinho() {
+            localStorage.removeItem('carrinho');
+            document.getElementById('resultado').innerHTML = 'Carrinho limpo!';
+        }
+        
+        function verCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
+            document.getElementById('resultado').innerHTML = 'Carrinho: ' + JSON.stringify(carrinho, null, 2);
+        }
+    </script>
+</body>
+</html>

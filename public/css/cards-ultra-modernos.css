@@ -1,0 +1,430 @@
+/* Cards Ultra Modernos - Moovy 2025 - Design Premium */
+
+/* Reset e configurações base */
+* {
+  box-sizing: border-box;
+}
+
+/* Animações de entrada para grid */
+#produtos-feminino {
+  opacity: 1;
+  animation: fadeInGrid 1s ease-out;
+}
+
+@keyframes fadeInGrid {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card base ultra moderno com glassmorphism avançado */
+.card-home {
+  /* Background glassmorphism premium */
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(30px) saturate(200%) contrast(120%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) contrast(120%) !important;
+  
+  /* Bordas e sombras premium */
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 2.5rem !important;
+  box-shadow: 
+    0 12px 40px 0 rgba(225, 29, 72, 0.06),
+    0 6px 20px 0 rgba(0, 0, 0, 0.04),
+    0 2px 8px 0 rgba(0, 0, 0, 0.02),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05) !important;
+  
+  /* Transições suaves e naturais */
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  
+  /* Layout e dimensões */
+  overflow: hidden !important;
+  min-height: 30rem !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 2rem !important;
+  
+  /* Transformação 3D sutil */
+  transform: perspective(1200px) rotateX(0deg) translateZ(0) !important;
+  transform-style: preserve-3d !important;
+}
+
+/* Gradiente superior animado e premium */
+.card-home::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(135deg, 
+    #e11d48 0%, 
+    #f59e42 20%, 
+    #1e293b 40%, 
+    #e11d48 60%, 
+    #f59e42 80%, 
+    #1e293b 100%);
+  background-size: 400% 100%;
+  animation: premiumGradientFlow 6s ease-in-out infinite;
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 5;
+}
+
+/* Efeito hover ultra premium */
+.card-home:hover {
+  /* Elevação e escala premium */
+  transform: translateY(-20px) scale(1.04) perspective(1200px) rotateX(8deg) translateZ(20px) !important;
+  
+  /* Sombras múltiplas para profundidade */
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.08),
+    0 20px 40px rgba(225, 29, 72, 0.12),
+    0 10px 20px rgba(245, 158, 66, 0.08),
+    0 0 60px rgba(225, 29, 72, 0.06),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05) !important;
+  
+  /* Borda premium */
+  border: 2px solid rgba(225, 29, 72, 0.4) !important;
+  background: rgba(255, 255, 255, 0.99) !important;
+}
+
+.card-home:hover::before {
+  opacity: 1;
+}
+
+/* Efeito de shimmer premium no hover */
+.card-home::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.4) 25%, 
+    rgba(225, 29, 72, 0.1) 50%, 
+    rgba(255, 255, 255, 0.4) 75%, 
+    transparent 100%);
+  transition: left 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-home:hover::after {
+  left: 100%;
+}
+
+/* Container de imagem premium */
+.card-home > div:first-of-type {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0) !important;
+  padding: 0.5rem !important;
+}
+
+/* Imagem com efeitos premium */
+.card-home img {
+  border-radius: 1.5rem !important;
+  transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  width: 100% !important;
+  height: 20rem !important;
+  object-fit: cover !important;
+  position: relative !important;
+  z-index: 2 !important;
+  filter: contrast(1.02) saturate(1.05) !important;
+}
+
+.card-home:hover img {
+  transform: scale(1.12) rotate(1deg) !important;
+  filter: brightness(1.1) contrast(1.08) saturate(1.15) !important;
+  border-radius: 1.25rem !important;
+}
+
+/* Overlay gradiente premium na imagem */
+.card-home > div:first-of-type::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  background: linear-gradient(
+    135deg, 
+    transparent 0%, 
+    rgba(225, 29, 72, 0.03) 30%,
+    rgba(245, 158, 66, 0.03) 70%,
+    transparent 100%
+  );
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-home:hover > div:first-of-type::before {
+  opacity: 1;
+}
+
+/* Título premium */
+.card-home h4 {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  margin-bottom: 0.75rem !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  max-height: 3.4rem !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  transition: all 0.4s ease !important;
+  letter-spacing: 0.02em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.card-home:hover h4 {
+  color: #e11d48 !important;
+  transform: translateY(-2px) !important;
+  text-shadow: 0 2px 4px rgba(225, 29, 72, 0.1) !important;
+}
+
+/* Badge de preço ultra premium */
+.card-home span {
+  background: linear-gradient(135deg, #e11d48 0%, #f59e42 50%, #e11d48 100%) !important;
+  color: white !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 
+    0 6px 20px rgba(225, 29, 72, 0.25),
+    0 3px 10px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  display: inline-block !important;
+  margin-bottom: 1.5rem !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  letter-spacing: 0.025em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Efeito shimmer no preço */
+.card-home span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  transition: left 0.6s ease;
+}
+
+.card-home:hover span::before {
+  left: 100%;
+}
+
+.card-home:hover span {
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 
+    0 10px 30px rgba(225, 29, 72, 0.35),
+    0 5px 15px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  background: linear-gradient(135deg, #f59e42 0%, #e11d48 50%, #f59e42 100%) !important;
+}
+
+/* Área de informações */
+.card-home > div:last-of-type {
+  margin-top: auto !important;
+  z-index: 4 !important;
+}
+
+/* Botões de cor premium */
+.card-home .rounded-full {
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  border: 3px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 
+    0 3px 10px rgba(0, 0, 0, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+.card-home .rounded-full:hover {
+  transform: scale(1.3) translateY(-2px) !important;
+  border: 3px solid rgba(225, 29, 72, 0.7) !important;
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.2),
+    0 0 15px rgba(225, 29, 72, 0.3) !important;
+}
+
+/* Estados especiais */
+.card-home.featured {
+  background: rgba(225, 29, 72, 0.02) !important;
+  border: 2px solid rgba(225, 29, 72, 0.3) !important;
+}
+
+.card-home.featured::before {
+  opacity: 0.8;
+  height: 8px;
+}
+
+/* Badge "NOVO" premium */
+.card-home.new-arrival::after {
+  content: 'NOVO';
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, #e11d48, #f59e42);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+  animation: pulseGlow 2s ease-in-out infinite;
+  letter-spacing: 0.05em;
+}
+
+/* Animações premium */
+@keyframes premiumGradientFlow {
+  0%, 100% { 
+    background-position: 0% 50%; 
+    opacity: 0.8;
+  }
+  50% { 
+    background-position: 100% 50%; 
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+  }
+}
+
+/* Efeito loading premium */
+.card-home.loading {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.95) 25%, 
+    rgba(255, 255, 255, 0.98) 50%, 
+    rgba(255, 255, 255, 0.95) 75%);
+  background-size: 200% 100%;
+  animation: premiumShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes premiumShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Responsividade premium */
+@media (max-width: 1024px) {
+  .card-home {
+    min-height: 28rem !important;
+    padding: 1.5rem !important;
+    border-radius: 2rem !important;
+  }
+  
+  .card-home img {
+    height: 18rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-home {
+    min-height: 26rem !important;
+    padding: 1.25rem !important;
+    border-radius: 1.8rem !important;
+  }
+  
+  .card-home img {
+    height: 16rem !important;
+  }
+  
+  .card-home:hover {
+    transform: translateY(-12px) scale(1.02) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-home {
+    min-height: 24rem !important;
+    margin-bottom: 2rem !important;
+    border-radius: 1.5rem !important;
+  }
+  
+  .card-home img {
+    height: 14rem !important;
+  }
+  
+  .card-home:hover {
+    transform: translateY(-8px) scale(1.01) !important;
+  }
+}
+
+/* Melhorias para cards masculinos */
+.card-home:not(.card-feminino) {
+  background: rgba(248, 250, 252, 0.98) !important;
+  border: 2px solid rgba(30, 41, 59, 0.15) !important;
+}
+
+.card-home:not(.card-feminino)::before {
+  background: linear-gradient(135deg, 
+    #1e293b 0%, 
+    #475569 20%, 
+    #e11d48 40%, 
+    #1e293b 60%, 
+    #475569 80%, 
+    #e11d48 100%);
+}
+
+.card-home:not(.card-feminino):hover {
+  border: 2px solid rgba(30, 41, 59, 0.4) !important;
+}
+
+/* Micro-interações premium */
+.card-home .rounded-full::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.card-home .rounded-full:active::after {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teste Cartão Mercado Pago</title>
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body>
+  <h2>Teste Cartão Mercado Pago (Sandbox)</h2>
+  <input id="cardNumber" placeholder="Número do cartão" maxlength="16"><br>
+  <input id="expMonth" placeholder="MM" maxlength="2"><br>
+  <input id="expYear" placeholder="AAAA" maxlength="4"><br>
+  <input id="cvv" placeholder="CVV" maxlength="4"><br>
+  <input id="cpf" placeholder="CPF" maxlength="11"><br>
+  <button onclick="criarToken()">Testar Token</button>
+  <pre id="result"></pre>
+  <script>
+    const mp = new MercadoPago('TEST-f2ec62c2-6f01-4d1c-972d-713ec7acb4d5');
+    function criarToken() {
+      mp.createCardToken({
+        cardNumber: document.getElementById('cardNumber').value,
+        cardExpirationMonth: document.getElementById('expMonth').value,
+        cardExpirationYear: document.getElementById('expYear').value,
+        securityCode: document.getElementById('cvv').value,
+        cardholder: {
+          identification: {
+            type: 'CPF',
+            number: document.getElementById('cpf').value
+          }
+        }
+      }).then(function(response) {
+        document.getElementById('result').textContent = JSON.stringify(response, null, 2);
+      }).catch(function(error) {
+        document.getElementById('result').textContent = JSON.stringify(error, null, 2);
+      });
+    }
+  </script>
+</body>
+</html>

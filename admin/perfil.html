@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Site - Admin Moovy</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active { background: #667eea; color: white; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="controle.html" class="text-white hover:text-gray-200">Ir para controle
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <h1 class="text-2xl font-bold">
+                        <i class="fas fa-cog mr-2"></i>
+                        Perfil do Site
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm">Admin</span>
+                    <a href="../public/index.html" class="bg-white text-purple-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>Ver Site
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Tabs Navigation -->
+        <div class="bg-white rounded-lg shadow-lg mb-6">
+            <div class="flex flex-wrap border-b">
+                <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent active" onclick="openTab(event, 'loja-config')">
+                    <i class="fas fa-store mr-2"></i>Configurações da Loja
+                </button>
+                <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent" onclick="openTab(event, 'mercadopago-config')">
+                    <i class="fas fa-credit-card mr-2"></i>Mercado Pago
+                </button>
+                <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent" onclick="openTab(event, 'email-config')">
+                    <i class="fas fa-envelope mr-2"></i>Email
+                </button>
+                <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent" onclick="openTab(event, 'usuarios-config')">
+                    <i class="fas fa-users mr-2"></i>Usuários
+                </button>
+                <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent" onclick="openTab(event, 'contato-config')">
+                    <i class="fas fa-phone mr-2"></i>Contato
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab: Configurações da Loja -->
+        <div id="loja-config" class="tab-content active">
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-store text-purple-600 mr-2"></i>
+                    Configurações da Loja
+                </h2>
+                
+                <form id="lojaForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Loja</label>
+                            <input type="text" id="nomeLoja" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Ex: Moovy" value="Moovy">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Slogan/Descrição</label>
+                            <input type="text" id="sloganLoja" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Ex: Moda Moderna e Estilosa" value="Moda Moderna e Estilosa">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Logo da Loja (URL)</label>
+                        <input type="url" id="logoLoja" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="URL da logomarca" value="https://i.imgur.com/1Q9Z1Zm.png">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CNPJ</label>
+                            <input type="text" id="cnpjLoja" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="00.000.000/0001-00" maxlength="18">
+                            <p class="text-xs text-gray-500 mt-1">Formato: 00.000.000/0001-00</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Inscrição Estadual</label>
+                            <input type="text" id="ieLoja" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="000.000.000.000">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Endereço Completo</label>
+                        <textarea id="enderecoLoja" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Rua, número, bairro, cidade, estado, CEP"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition flex items-center">
+                        <i class="fas fa-save mr-2"></i>Salvar Configurações
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab: Mercado Pago -->
+        <div id="mercadopago-config" class="tab-content">
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-credit-card text-blue-600 mr-2"></i>
+                    Configurações Mercado Pago
+                </h2>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-blue-600 mr-2"></i>
+                        <span class="text-sm text-blue-800">
+                            <strong>Importante:</strong> Essas credenciais são sensíveis. Mantenha-as seguras!
+                        </span>
+                    </div>
+                </div>
+                <form id="mercadopagoForm" class="space-y-6">
+                    <!-- Campos de credenciais Mercado Pago (produção) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Access Token</label>
+                            <input type="text" id="mpAccessToken" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Access Token">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Public Key</label>
+                            <input type="text" id="mpPublicKey" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Public Key">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">URL Webhook (opcional)</label>
+                        <input type="url" id="mpWebhook" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="URL do webhook">
+                    </div>
+                    <div>
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition flex items-center">
+                            <i class="fas fa-save mr-2"></i>Salvar Credenciais
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab: Email -->
+        <div id="email-config" class="tab-content">
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-envelope text-blue-600 mr-2"></i>
+                    Configurações de Email
+                </h2>
+                
+                <form id="emailForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Provedor de Email</label>
+                            <select id="emailProvider" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="gmail" selected>Gmail</option>
+                                <option value="outlook">Outlook</option>
+                                <option value="custom">Personalizado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-envelope mr-1 text-blue-600"></i>Email Remetente
+                            </label>
+                            <input type="email" id="emailRemetente" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="E-mail da loja">
+                            <p class="text-xs text-gray-500 mt-1">Email que enviará as mensagens</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Senha de App (Gmail)</label>
+                        <div class="relative">
+                            <input type="password" id="emailSenha" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-12" placeholder="••••••••••••••••" value="ajox spac ydpi siks">
+                            <button type="button" onclick="togglePassword('emailSenha')" class="absolute right-3 top-3 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">
+                            <a href="../PASSO_A_PASSO_SENHA_APP_GMAIL.md" target="_blank" class="text-blue-600 hover:underline">
+                                Como gerar senha de app do Gmail?
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome de Exibição</label>
+                            <input type="text" id="emailNome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Moovy" value="Moovy">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-user-shield mr-1 text-blue-600"></i>Email Admin (Receber Pedidos)
+                            </label>
+                            <input type="email" id="emailAdmin" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="E-mail do administrador">
+                            <p class="text-xs text-gray-500 mt-1">Email que receberá notificações de pedidos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition flex items-center">
+                            <i class="fas fa-save mr-2"></i>Salvar Configurações
+                        </button>
+                        <button type="button" onclick="testarEmail()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition flex items-center">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar Email Teste
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab: Usuários -->
+        <div id="usuarios-config" class="tab-content">
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-users text-green-600 mr-2"></i>
+                    Gerenciar Usuários
+                </h2>
+                
+                <!-- Adicionar Novo Usuário -->
+                <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Adicionar Novo Usuário</h3>
+                    <form id="novoUsuarioForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nome de Usuário</label>
+                                <input type="text" id="novoUsuario" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="usuario123" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                                <input type="password" id="novaSenha" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="••••••••" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nível de Acesso</label>
+                                <select id="nivelAcesso" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                    <option value="admin">Administrador</option>
+                                    <option value="moderador">Moderador</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition flex items-center">
+                            <i class="fas fa-user-plus mr-2"></i>Adicionar Usuário
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Lista de Usuários -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Usuários Existentes</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Usuário</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Nível</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Último Acesso</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Status</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaUsuarios">
+                                <!-- Usuários serão carregados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Contato -->
+        <div id="contato-config" class="tab-content">
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-phone text-purple-600 mr-2"></i>
+                    Informações de Contato
+                </h2>
+                
+                <form id="contatoForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-phone mr-1 text-purple-600"></i>Telefone Principal
+                            </label>
+                            <input type="tel" id="telefone1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 99999-9999" maxlength="15">
+                            <p class="text-xs text-gray-500 mt-1">Formato: (11) 99999-9999</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-phone mr-1 text-purple-600"></i>Telefone Secundário
+                            </label>
+                            <input type="tel" id="telefone2" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 88888-8888" maxlength="15">
+                            <p class="text-xs text-gray-500 mt-1">Opcional</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fab fa-whatsapp mr-1 text-green-600"></i>WhatsApp
+                            </label>
+                            <input type="tel" id="whatsapp" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 99999-9999" maxlength="15">
+                            <p class="text-xs text-gray-500 mt-1">Link direto para WhatsApp</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-envelope mr-1 text-purple-600"></i>Email de Contato
+                            </label>
+                            <input type="email" id="emailContato" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="E-mail de contato">
+                            <p class="text-xs text-gray-500 mt-1">Email público para clientes</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Horário de Funcionamento</label>
+                        <textarea id="horarioFuncionamento" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Segunda à Sexta: 08:00 às 18:00&#10;Sábado: 08:00 às 12:00&#10;Domingo: Fechado"></textarea>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Redes Sociais</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Instagram</label>
+                                <input type="url" id="instagram" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="https://instagram.com/sua_loja">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Facebook</label>
+                                <input type="url" id="facebook" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="https://facebook.com/sua_loja">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition flex items-center">
+                        <i class="fas fa-save mr-2"></i>Salvar Informações
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Confirmar Ação</h3>
+            <p id="confirmMessage" class="text-gray-600 mb-6"></p>
+            <div class="flex space-x-4">
+                <button id="confirmBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">Confirmar</button>
+                <button onclick="closeModal()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400 transition">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/perfil.js"></script>
+    
+    <!-- Navbar Dinâmico - Carrega nome da loja do admin -->
+    <script src="/public/js/navbar-dinamico.js"></script>
+</body>
+</html>

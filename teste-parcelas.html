@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Parcelas</title>
+</head>
+<body>
+    <h1>Teste de Parcelas</h1>
+    <div id="resultado"></div>
+    
+    <script>
+        async function testarParcelas() {
+            const response = await fetch('/api/produtos');
+            const produtos = await response.json();
+            
+            console.log('Produtos recebidos:', produtos);
+            
+            const produtosComParcelas = produtos.filter(p => p.parcelas && Number(p.parcelas) > 1);
+            console.log('Produtos com parcelas > 1:', produtosComParcelas);
+            
+            document.getElementById('resultado').innerHTML = `
+                <h2>Total de produtos: ${produtos.length}</h2>
+                <h3>Produtos com parcelas:</h3>
+                ${produtosComParcelas.map(p => `
+                    <div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+                        <strong>${p.nome}</strong><br>
+                        Valor: R$ ${p.valor}<br>
+                        Parcelas: ${p.parcelas}<br>
+                        Parcelado: ${p.parcelas}x de R$ ${(p.valor / p.parcelas).toFixed(2)}
+                    </div>
+                `).join('')}
+            `;
+        }
+        
+        testarParcelas();
+    </script>
+</body>
+</html>

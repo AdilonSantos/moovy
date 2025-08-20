@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Financeiro - Moovy Oficial</title>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',
+            secondary: '#e11d48',
+            accent: '#f59e42',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { 
+      font-family: 'Poppins', ui-sans-serif, system-ui; 
+      background: linear-gradient(135deg, #f8fafc 0%, #e0e7ef 100%); 
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .dashboard-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      min-height: 160px;
+    }
+    
+    .dashboard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e11d48, #f59e42);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .dashboard-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 8px 32px rgba(225, 29, 72, 0.1);
+      border-color: #e11d48;
+    }
+    
+    .dashboard-card:hover::before {
+      opacity: 1;
+    }
+    
+    .metric-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+    
+    .dashboard-card:hover .metric-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .metric-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+    
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .metric-change {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    
+    .trend-up {
+      background: rgba(34, 197, 94, 0.1);
+      color: #16a34a;
+    }
+    
+    .trend-down {
+      background: rgba(239, 68, 68, 0.1);
+      color: #dc2626;
+    }
+    
+    .trend-neutral {
+      background: rgba(156, 163, 175, 0.1);
+      color: #6b7280;
+    }
+    
+    .chart-container {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #1e293b 0%, #e11d48 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .alert-card {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 1px solid #f59e0b;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .success-card {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border: 1px solid #22c55e;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .danger-card {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      border: 1px solid #ef4444;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .metric-value {
+        font-size: 1.5rem;
+      }
+      
+      .metric-icon {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .dashboard-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen w-full text-gray-800">
+  <!-- Header moderno -->
+  <header class="glass shadow-2xl sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="/admin/controle.html" class="flex items-center gap-4 group">
+        <div class="bg-white rounded-2xl shadow-lg flex items-center justify-center w-16 h-16 overflow-hidden border-2 border-gray-100 group-hover:scale-105 group-hover:shadow-xl transition-all duration-300">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-12 h-12 rounded-xl">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl md:text-3xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            Moovy Admin
+          </span>
+          <span class="text-sm font-semibold text-gray-500 -mt-1">Painel Financeiro</span>
+        </div>
+      </a>
+      
+      <!-- Navegação -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-xl border border-gray-200">
+          <a href="/admin/controle.html" class="text-gray-600 hover:text-primary transition-colors font-medium flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+            </svg>
+            Dashboard
+          </a>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          <span class="text-primary font-semibold">Financeiro</span>
+        </div>
+
+        <div class="flex items-center gap-3 ml-4 pl-4 border-l border-gray-200">
+          <a href="/" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-all duration-200 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+        </div>
+      </nav>
+      
+      <!-- Menu Mobile -->
+      <div class="lg:hidden flex items-center gap-2">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile dropdown -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-lg">
+      <div class="px-6 py-4 space-y-3">
+        <a href="/admin/controle.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+          </svg>
+          Dashboard
+        </a>
+        <div class="border-t border-gray-200 pt-3">
+          <a href="/" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto py-6 px-4">
+    <!-- Filtros simples -->
+    <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-4 flex-wrap">
+        <label for="filtro-mes" class="font-semibold text-gray-700">Período:</label>
+        <select id="filtro-mes" class="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none bg-white shadow-sm">
+          <option value="">Todos os meses</option>
+        </select>
+        <div id="periodo-info" class="text-sm text-gray-500 px-3 py-2 bg-gray-100 rounded-lg">Atualizado automaticamente</div>
+      </div>
+    </div>
+
+    <!-- Métricas Principais -->
+    <section class="mb-8">
+      <h2 class="section-title">Resumo Financeiro Essencial</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Faturamento Total -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-green-500 to-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Faturamento Total</span>
+          <span id="faturamento-total" class="metric-value text-green-600">R$ 0,00</span>
+        </div>
+        <!-- Pedidos Realizados -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-blue-500 to-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <span class="metric-label">Pedidos Realizados</span>
+          <span id="pedidos-total" class="metric-value text-blue-600">0</span>
+        </div>
+        <!-- Ticket Médio -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-orange-500 to-amber-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <span class="metric-label">Ticket Médio</span>
+          <span id="ticket-medio" class="metric-value text-orange-600">R$ 0,00</span>
+        </div>
+        <!-- Faturamento Líquido -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-emerald-500 to-green-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 8h6m-5 0a3 3 0 110 6H9l3 3-3-3h1a3 3 0 110-6h1zm0 0V6a3 3 0 013-3h0a3 3 0 013 3v2" />
+            </svg>
+          </div>
+          <span class="metric-label">Faturamento Líquido</span>
+          <span id="faturamento-liquido" class="metric-value text-emerald-600">R$ 0,00</span>
+        </div>
+        <!-- Taxas de Pagamento -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-red-500 to-pink-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Taxas de Pagamento</span>
+          <span id="taxas-pagamento" class="metric-value text-red-600">R$ 0,00</span>
+        </div>
+        <!-- Lucro Líquido -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-green-700 to-green-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Lucro Líquido</span>
+          <span id="lucro-liquido" class="metric-value text-green-800">R$ 0,00</span>
+        </div>
+        <!-- Margem de Lucro -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-teal-500 to-cyan-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+            </svg>
+          </div>
+          <span class="metric-label">Margem de Lucro</span>
+          <span id="margem-lucro" class="metric-value text-teal-600">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métricas PagBank (Novas) -->
+    <section class="mb-8">
+      <h2 class="section-title">💳 Análise de Taxas e Faturamento Líquido</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Faturamento Líquido -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-emerald-500 to-green-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 8h6m-5 0a3 3 0 110 6H9l3 3-3-3h1a3 3 0 110-6h1zm0 0V6a3 3 0 013-3h0a3 3 0 013 3v2" />
+            </svg>
+          </div>
+          <span class="metric-label">Faturamento Líquido</span>
+          <span id="faturamento-liquido" class="metric-value text-emerald-600">R$ 0,00</span>
+          <div class="text-xs text-gray-500 mt-2">Após taxas de pagamento</div>
+        </div>
+
+        <!-- Taxas de Pagamento -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-red-500 to-pink-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Taxas de Pagamento</span>
+          <span id="taxas-pagamento" class="metric-value text-red-600">R$ 0,00</span>
+          <div class="text-xs text-gray-500 mt-2">Total de taxas pagas</div>
+        </div>
+
+        <!-- Ticket Médio Líquido -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-teal-500 to-cyan-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Ticket Médio Líquido</span>
+          <span id="ticket-medio-liquido" class="metric-value text-teal-600">R$ 0,00</span>
+          <div class="text-xs text-gray-500 mt-2">Valor real por pedido</div>
+        </div>
+
+        <!-- Impacto das Taxas -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-indigo-500 to-purple-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <span class="metric-label">% Impacto Taxas</span>
+          <span id="percentual-taxas" class="metric-value text-indigo-600">0%</span>
+          <div class="text-xs text-gray-500 mt-2">Das vendas totais</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status dos Pedidos -->
+    <section class="mb-8">
+      <h2 class="section-title">Status dos Pedidos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pedidos Finalizados -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-emerald-500 to-green-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Pedidos Finalizados</span>
+          <span id="pedidos-finalizados" class="metric-value text-emerald-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Vendas confirmadas</div>
+        </div>
+
+        <!-- Pedidos Pendentes -->
+          <div class="metric-icon bg-gradient-to-br from-yellow-500 to-amber-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Pedidos Pendentes</span>
+          <span id="pedidos-pendentes" class="metric-value text-yellow-600">0</span>
+          <div class="text-xs text-gray-500 mt-2">Clique para gerenciar</div>
+        </div>
+
+        <!-- Aguardando Pagamento -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-orange-500 to-red-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Aguardando Pagamento</span>
+          <span id="pedidos-aguardando" class="metric-value text-orange-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Pagamentos pendentes</div>
+        </div>
+
+        <!-- Taxa de Finalização -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-indigo-500 to-purple-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <span class="metric-label">Taxa de Finalização</span>
+          <span id="taxa-finalizacao" class="metric-value text-indigo-600">0%</span>
+          <div class="text-sm text-gray-500 mt-2">Finalizados / Total</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Análise Financeira -->
+    <section class="mb-8">
+      <h2 class="section-title">Análise Financeira</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Lucro Bruto -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-green-600 to-emerald-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <span class="metric-label">Lucro Bruto Estimado</span>
+          <span id="lucro-bruto" class="metric-value text-green-700">R$ 0,00</span>
+          <div class="text-sm text-gray-500 mt-2">Receita - Custo produtos</div>
+        </div>
+
+        <!-- Lucro Líquido -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-green-700 to-green-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Lucro Líquido Estimado</span>
+          <span id="lucro-liquido" class="metric-value text-green-800">R$ 0,00</span>
+          <div class="text-sm text-gray-500 mt-2">Lucro - Despesas operacionais</div>
+        </div>
+
+        <!-- Margem de Lucro -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-teal-500 to-cyan-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+            </svg>
+          </div>
+          <span class="metric-label">Margem de Lucro</span>
+          <span id="margem-lucro" class="metric-value text-teal-600">0%</span>
+          <div class="text-sm text-gray-500 mt-2">Lucro / Receita total</div>
+        </div>
+
+        <!-- Lucro Líquido Real (após taxas) -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-emerald-600 to-green-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <span class="metric-label">💰 Lucro Real Final</span>
+          <span id="lucro-liquido-real" class="metric-value text-emerald-700">R$ 0,00</span>
+          <div class="text-sm text-gray-500 mt-2">Após descontar taxas PagBank</div>
+        </div>
+
+        <!-- Margem de Lucro Real -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-cyan-600 to-blue-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <span class="metric-label">📊 Margem Real</span>
+          <span id="margem-lucro-real" class="metric-value text-cyan-700">0%</span>
+          <div class="text-sm text-gray-500 mt-2">Margem após todas as taxas</div>
+        </div>
+      </div>
+    </section>
+    <!-- Clientes e Relacionamento -->
+    <section class="mb-8">
+      <h2 class="section-title">Clientes e Relacionamento</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Clientes Cadastrados -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-cyan-500 to-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Clientes Cadastrados</span>
+          <span id="clientes-total" class="metric-value text-cyan-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Base de clientes</div>
+        </div>
+
+        <!-- Clientes Ativos -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-emerald-500 to-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20a3 3 0 002.95 2.95M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857M12 4a3 3 0 100 6 3 3 0 000-6zm-5 8a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z" />
+            </svg>
+          </div>
+          <span class="metric-label">Clientes Ativos</span>
+          <span id="clientes-ativos" class="metric-value text-emerald-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Com pedidos recentes</div>
+        </div>
+
+        <!-- Novos Clientes -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-violet-500 to-purple-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+          </div>
+          <span class="metric-label">Novos Clientes</span>
+          <span id="novos-clientes" class="metric-value text-violet-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Este mês</div>
+        </div>
+
+        <!-- Lifetime Value -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-rose-500 to-pink-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Valor Médio/Cliente</span>
+          <span id="valor-medio-cliente" class="metric-value text-rose-600">R$ 0,00</span>
+          <div class="text-sm text-gray-500 mt-2">Lifetime value</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controle de Estoque -->
+    <section class="mb-8">
+      <h2 class="section-title">Controle de Estoque</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <!-- Total de Produtos -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-slate-500 to-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <span class="metric-label">Total de Produtos</span>
+          <span id="total-produtos" class="metric-value text-gray-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">Catálogo completo</div>
+        </div>
+
+        <!-- Estoque Normal -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-green-500 to-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Estoque Normal</span>
+          <span id="estoque-normal" class="metric-value text-green-600">0</span>
+          <div class="text-sm text-gray-500 mt-2">10+ unidades</div>
+        </div>
+
+        <!-- Estoque Baixo -->
+        <div class="dashboard-card cursor-pointer hover:shadow-lg transition-all duration-300" onclick="window.location.href='/admin/produtos.html?filtro=baixo'" title="Clique para gerenciar estoque baixo">
+          <div class="metric-icon bg-gradient-to-br from-yellow-500 to-amber-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <span class="metric-label">Estoque Baixo</span>
+          <span id="estoque-baixo" class="metric-value text-yellow-600">0</span>
+          <div class="text-xs text-gray-500 mt-2">1-9 unidades</div>
+        </div>
+
+        <!-- Sem Estoque -->
+        <div class="dashboard-card cursor-pointer hover:shadow-lg transition-all duration-300" onclick="window.location.href='/admin/produtos.html?filtro=sem'" title="Clique para gerenciar produtos sem estoque">
+          <div class="metric-icon bg-gradient-to-br from-red-500 to-rose-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </div>
+          <span class="metric-label">Sem Estoque</span>
+          <span id="sem-estoque" class="metric-value text-red-600">0</span>
+          <div class="text-xs text-gray-500 mt-2">0 unidades</div>
+        </div>
+
+        <!-- Valor em Estoque -->
+        <div class="dashboard-card">
+          <div class="metric-icon bg-gradient-to-br from-purple-500 to-indigo-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="metric-label">Valor Total em Estoque</span>
+          <span id="valor-estoque" class="metric-value text-purple-600">R$ 0,00</span>
+          <div class="text-sm text-gray-500 mt-2">Capital investido</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formas de Pagamento e Análise de Vendas -->
+    <section class="mb-8">
+      <h2 class="section-title">Análise de Vendas</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Vendas por Forma de Pagamento -->
+        <div class="chart-container">
+          <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            Vendas por Forma de Pagamento
+          </h3>
+          <div id="vendas-pagamento" class="space-y-3">
+            <!-- Dados serão carregados via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Vendas por Gênero -->
+        <div class="chart-container">
+          <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            Vendas por Categoria
+          </h3>
+          <div id="vendas-genero" class="space-y-3">
+            <!-- Dados serão carregados via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráfico de Faturamento Mensal -->
+    <section class="mb-8">
+      <div class="chart-container">
+        <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          Evolução do Faturamento
+        </h3>
+        <div class="relative h-96">
+          <canvas id="grafico-faturamento"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-gradient-to-br from-primary via-gray-900 to-secondary text-gray-200 pt-8 pb-4 mt-12 shadow-inner w-full">
+    <div class="w-full text-center text-gray-400 mt-6 text-sm px-2 md:px-8">
+      <p>&copy; 2025 <span class="text-secondary font-bold">Moovy Oficial</span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ...existing code... -->
+  <!-- Scripts -->
+  <script src="/admin/financeiro.js"></script>
+  <script>
+    // Funcionalidade do menu mobile
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', function(event) {
+          if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+            mobileMenu.classList.add('hidden');
+          }
+        });
+      }
+
+      // Inicializar gráfico
+      inicializarGraficoFaturamento();
+      
+      // Carregar alertas dinâmicos
+      carregarAlertas();
+    });
+
+    // Gráfico de faturamento mensal
+    function inicializarGraficoFaturamento() {
+      const ctx = document.getElementById('grafico-faturamento').getContext('2d');
+      
+      // Dados simulados - serão substituídos pelos dados reais da API
+      const grafico = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Faturamento Mensal',
+            data: [],
+            borderColor: '#e11d48',
+            backgroundColor: 'rgba(225, 29, 72, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#e11d48',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 6,
+            pointHoverRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return new Intl.NumberFormat('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                  }).format(value);
+                }
+              },
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            },
+            x: {
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            }
+          },
+          interaction: {
+            intersect: false,
+            mode: 'index'
+          }
+        }
+      });
+
+      // Atualizar com dados reais
+      atualizarGraficoComDados(grafico);
+    }
+
+    async function atualizarGraficoComDados(grafico) {
+      try {
+        const data = await fetchFinanceiro();
+        if (data && data.faturamentoMeses) {
+          const meses = Object.keys(data.faturamentoMeses).sort();
+          const valores = meses.map(mes => data.faturamentoMeses[mes]);
+          
+          grafico.data.labels = meses;
+          grafico.data.datasets[0].data = valores;
+          grafico.update();
+        }
+      } catch (error) {
+        console.error('Erro ao carregar dados do gráfico:', error);
+      }
+    }
+
+    // Sistema de alertas dinâmicos
+    async function carregarAlertas() {
+      const container = document.getElementById('alertas-container');
+      const alertas = [];
+      
+      try {
+        // Verificar produtos com estoque baixo
+        const response = await fetch('/api/produtos');
+        if (response.ok) {
+          const produtos = await response.json();
+          let estoqueBaixo = 0;
+          let semEstoque = 0;
+          
+          produtos.forEach(produto => {
+            let qtdTotal = 0;
+            try {
+              if (produto.cores_tamanhos) {
+                const arr = typeof produto.cores_tamanhos === 'string' 
+                  ? JSON.parse(produto.cores_tamanhos) 
+                  : produto.cores_tamanhos;
+                if (Array.isArray(arr)) {
+                  qtdTotal = arr.reduce((sum, item) => sum + (parseInt(item.qtd) || 0), 0);
+                }
+              }
+            } catch (e) {
+              qtdTotal = 0;
+            }
+            
+            if (qtdTotal === 0) semEstoque++;
+            else if (qtdTotal < 10) estoqueBaixo++;
+          });
+          
+          if (semEstoque > 0) {
+            alertas.push({
+              tipo: 'danger',
+              icone: '⚠️',
+              titulo: 'Produtos sem estoque',
+              mensagem: `${semEstoque} produto(s) estão sem estoque e precisam ser reabastecidos.`,
+              acao: () => window.location.href = '/admin/produtos.html?filtro=sem'
+            });
+          }
+          
+          if (estoqueBaixo > 0) {
+            alertas.push({
+              tipo: 'alert',
+              icone: '📦',
+              titulo: 'Estoque baixo',
+              mensagem: `${estoqueBaixo} produto(s) com estoque baixo (menos de 10 unidades).`,
+              acao: () => window.location.href = '/admin/produtos.html?filtro=baixo'
+            });
+          }
+        }
+        
+        // Verificar pedidos pendentes
+        const financeiroData = await fetchFinanceiro();
+        if (financeiroData && financeiroData.pedidosPendentes > 0) {
+          alertas.push({
+            tipo: 'alert',
+            icone: '🕒',
+            titulo: 'Pedidos pendentes',
+            mensagem: `${financeiroData.pedidosPendentes} pedido(s) aguardando processamento.`,
+          });
+        }
+        
+        // Mostrar alertas
+        container.innerHTML = alertas.map(alerta => `
+          <div class="${alerta.tipo === 'danger' ? 'danger-card' : alerta.tipo === 'alert' ? 'alert-card' : 'success-card'} cursor-pointer" 
+               onclick="(${alerta.acao.toString()})()">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${alerta.icone}</span>
+              <div>
+                <h4 class="font-bold text-gray-800">${alerta.titulo}</h4>
+                <p class="text-gray-600 text-sm">${alerta.mensagem}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        
+        if (alertas.length === 0) {
+          container.innerHTML = `
+            <div class="success-card">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">✅</span>
+                <div>
+                  <h4 class="font-bold text-gray-800">Tudo funcionando perfeitamente!</h4>
+                  <p class="text-gray-600 text-sm">Não há alertas no momento. Sua loja está operando normalmente.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+      } catch (error) {
+        console.error('Erro ao carregar alertas:', error);
+      }
+    }
+  </script>
+  
+  <!-- Navbar Dinâmico - Carrega nome da loja do admin -->
+  <script src="/public/js/navbar-dinamico.js"></script>
+</body>
+</html>

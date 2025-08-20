@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste PagBank - Moovy</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>🏦 Teste de Integração PagBank - Moovy</h1>
+    
+    <div class="section">
+        <h3>1. Teste de Conexão com API</h3>
+        <button onclick="testConnection()">Testar Conexão</button>
+        <div id="connection-result" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h3>2. Teste de Chave Pública</h3>
+        <button onclick="testPublicKey()">Obter Chave Pública</button>
+        <div id="publickey-result" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h3>3. Teste de Parcelamento</h3>
+        <input type="number" id="amount" placeholder="Valor (ex: 100.00)" value="100.00">
+        <button onclick="testInstallments()">Obter Parcelamento</button>
+        <div id="installments-result" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h3>4. Teste de Criação de Pedido PIX (Simulação)</h3>
+        <button onclick="testPixPayment()">Simular PIX</button>
+        <div id="pix-result" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h3>5. Status do Banco de Dados</h3>
+        <button onclick="testDatabase()">Verificar Pedidos</button>
+        <div id="database-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testConnection() {
+            const result = document.getElementById('connection-result');
+            try {
+                const response = await fetch('/api/pedidos');
+                if (response.ok) {
+                    result.innerHTML = '✅ Conexão com API funcionando';
+                    result.style.color = 'green';
+                } else {
+                    result.innerHTML = '❌ Erro na conexão: ' + response.status;
+                    result.style.color = 'red';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ Erro: ' + error.message;
+                result.style.color = 'red';
+            }
+        }
+
+        async function testPublicKey() {
+            const result = document.getElementById('publickey-result');
+            try {
+                const response = await fetch('/api/pagbank/public-key');
+                const data = await response.json();
+                if (response.ok) {
+                    result.innerHTML = '✅ Chave pública obtida: ' + data.publicKey.substring(0, 20) + '...';
+                    result.style.color = 'green';
+                } else {
+                    result.innerHTML = '❌ Erro ao obter chave: ' + JSON.stringify(data);
+                    result.style.color = 'red';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ Erro: ' + error.message;
+                result.style.color = 'red';
+            }
+        }
+
+        async function testInstallments() {
+            const result = document.getElementById('installments-result');
+            const amount = document.getElementById('amount').value;
+            try {
+                const response = await fetch(`/api/pagbank/installments?amount=${amount}&brand=visa`);
+                const data = await response.json();
+                if (response.ok) {
+                    result.innerHTML = '✅ Parcelamento obtido: ' + data.length + ' opções disponíveis<br>' +
+                        data.slice(0, 3).map(opt => `${opt.installment}x R$ ${opt.amount}`).join('<br>');
+                    result.style.color = 'green';
+                } else {
+                    result.innerHTML = '❌ Erro no parcelamento: ' + JSON.stringify(data);
+                    result.style.color = 'red';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ Erro: ' + error.message;
+                result.style.color = 'red';
+            }
+        }
+
+        async function testPixPayment() {
+            const result = document.getElementById('pix-result');
+            const testData = {
+                id: 999,
+                total: 50.00,
+                customer: {
+                    name: 'João Teste',
+                    email: 'joao@teste.com',
+                    phone_number: '999999999'
+                },
+                items: [{
+                    id: 1,
+                    name: 'Produto Teste',
+                    quantity: 1,
+                    price: 50.00
+                }]
+            };
+
+            try {
+                const response = await fetch('/api/pagbank/pix-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    result.innerHTML = '✅ PIX criado com sucesso!<br>Order ID: ' + data.order_id;
+                    result.style.color = 'green';
+                } else {
+                    result.innerHTML = '⚠️ Erro esperado (credenciais não configuradas): ' + data.error;
+                    result.style.color = 'orange';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ Erro: ' + error.message;
+                result.style.color = 'red';
+            }
+        }
+
+        async function testDatabase() {
+            const result = document.getElementById('database-result');
+            try {
+                const response = await fetch('/api/pedidos');
+                const data = await response.json();
+                if (response.ok) {
+                    result.innerHTML = '✅ Banco funcionando! Total de pedidos: ' + data.length;
+                    result.style.color = 'green';
+                } else {
+                    result.innerHTML = '❌ Erro no banco: ' + JSON.stringify(data);
+                    result.style.color = 'red';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ Erro: ' + error.message;
+                result.style.color = 'red';
+            }
+        }
+
+        // Testar conexão automaticamente ao carregar a página
+        window.onload = function() {
+            testConnection();
+            testPublicKey();
+        };
+    </script>
+</body>
+</html>

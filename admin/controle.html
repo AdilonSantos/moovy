@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Controle | Moovy Oficial</title>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',
+            secondary: '#e11d48',
+            accent: '#f59e42',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-200 font-sans min-h-screen w-full text-gray-800">
+  <header class="bg-white/95 backdrop-blur-lg shadow-2xl sticky top-0 z-50 border-b border-gray-200/60">
+    <div class="w-full mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo e título -->
+      <a href="/admin/controle.html" class="flex items-center gap-4 group">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg flex items-center justify-center w-16 h-16 overflow-hidden border-2 border-gray-100 group-hover:scale-105 group-hover:shadow-xl transition-all duration-300">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-12 h-12 rounded-xl">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl md:text-3xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            Moovy Admin
+          </span>
+          <span class="text-sm font-semibold text-gray-500 -mt-1">Dashboard Principal</span>
+        </div>
+      </a>
+      
+      <!-- Navegação principal -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <!-- Status indicator -->
+        <div class="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-xl border border-green-200">
+          <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          <span class="text-green-700 font-medium text-sm">Dashboard Ativo</span>
+        </div>
+
+        <!-- Botão de ações -->
+        <div class="flex items-center gap-3 ml-4 pl-4 border-l border-gray-200">
+          <a href="/" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-all duration-200 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+          <button onclick="logout()" class="px-4 py-2 bg-red-100 text-red-700 rounded-xl text-sm font-semibold hover:bg-red-200 transition-all duration-200 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sair
+          </button>
+        </div>
+      </nav>
+      
+      <!-- Menu Mobile melhorado -->
+      <div class="lg:hidden flex items-center gap-2">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile dropdown -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-lg">
+      <div class="px-6 py-4 space-y-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          Pedidos
+        </a>
+        <a href="/admin/produtos.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          Produtos
+        </a>
+        <a href="/admin/clientes.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-.5a4 4 0 110-5.292M15 21H3v-1a6 6 0 0112 0v1z" />
+          </svg>
+          Clientes
+        </a>
+        <a href="/admin/financeiro.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+          </svg>
+          Financeiro
+        </a>
+        <a href="/admin/aprovados.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Aprovados
+        </a>
+        <a href="/admin/finalizados.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Finalizados
+        </a>
+        <a href="/admin/perfil.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Perfil do Site
+        </a>
+        <div class="border-t border-gray-200 pt-3 space-y-2">
+          <a href="/" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+          <button onclick="logout()" class="w-full text-left block px-4 py-2 rounded-lg text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex flex-col items-center justify-center min-h-screen px-0 w-full">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full min-h-[70vh] px-2 md:px-8 pt-2 pb-6 place-items-center items-stretch">
+      
+      <!-- Produtos -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-primary/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-secondary/10 hover:ring-secondary/30 hover:bg-secondary/10 w-full max-w-[420px]">
+        <div class="text-3xl mb-2 rounded-full bg-secondary/10 p-3 group-hover:bg-secondary/20 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-secondary text-center w-full">Produtos</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Gerencie seu catálogo</p>
+        <a href="/admin/produtos.html" class="bg-secondary text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-secondary/90 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Ver Produtos
+        </a>
+      </div>
+
+      <!-- Clientes -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-accent/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-accent/10 hover:ring-accent/30 hover:bg-accent/10 w-full max-w-[420px] text-base font-medium">
+        <div class="text-3xl mb-2 rounded-full bg-accent/10 p-3 group-hover:bg-accent/20 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-accent text-center w-full">Clientes</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Base de clientes</p>
+        <a href="/admin/clientes.html" class="bg-accent text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-accent/90 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Ver Clientes
+        </a>
+      </div>
+
+      <!-- Pedidos -->
+
+      <!-- Aprovados -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-green-400/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-green-400/10 hover:ring-green-400/30 hover:bg-green-50/60 w-full max-w-[420px]">
+        <div class="text-3xl mb-2 rounded-full bg-green-100 p-3 group-hover:bg-green-200 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-green-700 text-center w-full">Aprovados</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Para entrega</p>
+        <a href="/admin/aprovados.html" class="bg-green-600 text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-green-700 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Ver Aprovados
+        </a>
+      </div>
+
+      <!-- Financeiro -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-yellow-400/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-yellow-400/10 hover:ring-yellow-400/30 hover:bg-yellow-50/60 w-full max-w-[420px]">
+        <div class="text-3xl mb-2 rounded-full bg-yellow-100 p-3 group-hover:bg-yellow-200 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-yellow-700 text-center w-full">Financeiro</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Vendas e lucros</p>
+        <a href="/admin/financeiro.html" class="bg-yellow-600 text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-yellow-700 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Ver Painel
+        </a>
+      </div>
+
+      <!-- Histórico -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-purple-400/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-purple-400/10 hover:ring-purple-400/30 hover:bg-purple-50/60 w-full max-w-[420px]">
+        <div class="text-3xl mb-2 rounded-full bg-purple-100 p-3 group-hover:bg-purple-200 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-purple-700 text-center w-full">Histórico</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Pedidos finalizados</p>
+        <a href="/admin/finalizados.html" class="bg-purple-700 text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-purple-800 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Ver Histórico
+        </a>
+      </div>
+
+      <!-- Perfil do Site -->
+  <div class="dashboard-card bg-white/70 backdrop-blur-md border-4 border-indigo-400/10 rounded-3xl shadow-2xl hover:shadow-3xl p-10 flex flex-col items-center justify-center hover:scale-[1.08] transition-all duration-300 group min-h-[120px] h-full ring-2 ring-indigo-400/10 hover:ring-indigo-400/30 hover:bg-indigo-50/60 w-full max-w-[420px]">
+        <div class="text-3xl mb-2 rounded-full bg-indigo-100 p-3 group-hover:bg-indigo-200 transition-colors duration-300 flex justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h2 class="text-base font-bold mb-2 text-indigo-700 text-center w-full">Perfil</h2>
+        <p class="text-xs text-gray-600 text-center mb-3">Configurações</p>
+        <a href="/admin/perfil.html" class="bg-indigo-600 text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-indigo-700 hover:shadow-lg transition-all duration-300 text-xs mx-auto block text-center">
+          Configurar
+        </a>
+      </div>
+
+    </div>
+  </main>
+  <footer class="bg-gradient-to-br from-primary via-gray-900 to-secondary text-gray-200 py-3 mt-6 shadow-inner w-full fixed bottom-0 left-0 z-50">
+    <div class="w-full text-center text-gray-400 text-xs px-2 md:px-8">
+      <p>&copy; 2025 <span class="text-secondary font-bold">Moovy Oficial</span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Verificar autenticação
+    if (!sessionStorage.getItem('adminToken')) {
+      window.location.href = '/admin/login.html';
+    }
+
+    // Garantir que todos os cards do dashboard fiquem visíveis para admin e moderador
+    const nivel = sessionStorage.getItem('adminNivel');
+    const usuario = sessionStorage.getItem('adminUser');
+    if (nivel === 'admin') {
+      document.querySelectorAll('.dashboard-card').forEach(card => {
+        const title = card.querySelector('h2')?.textContent?.toLowerCase() || '';
+        if (title.includes('perfil') && usuario !== 'admin') {
+          card.style.display = 'none';
+        } else {
+          card.style.display = 'block';
+          card.classList.remove('opacity-50', 'pointer-events-none');
+        }
+      });
+    } else {
+      document.querySelectorAll('.dashboard-card').forEach(card => {
+        const title = card.querySelector('h2')?.textContent?.toLowerCase() || '';
+        if (nivel === 'moderador' && (title.includes('produtos') || title.includes('aprovados'))) {
+          card.style.display = 'block';
+          card.classList.remove('opacity-50', 'pointer-events-none');
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Função de logout
+    function logout() {
+      // Limpar dados do sessionStorage
+      sessionStorage.removeItem('adminToken');
+      sessionStorage.removeItem('adminUser');
+      
+      // Mostrar mensagem de confirmação
+      alert('Logout realizado com sucesso!');
+      
+      // Redirecionar para a página de login
+      window.location.href = '/admin/login.html';
+    }
+
+    function logoffAndGoHome() {
+      fetch('/api/admin/logout', { method: 'POST' })
+        .then(() => { window.location.href = '/'; });
+    }
+
+    // Menu mobile toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fechar menu mobile ao clicar em um link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Fechar menu mobile ao clicar fora dele
+    document.addEventListener('click', function(event) {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      
+      if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+  </script>
+  
+  <!-- Navbar Dinâmico - Carrega nome da loja do admin -->
+  <script src="/public/js/navbar-dinamico.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Pedidos Finalizados | Moovy Oficial</title>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',
+            secondary: '#e11d48',
+            accent: '#f59e42',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Estilos personalizados */
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    .stats-container {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+      margin-bottom: 2rem;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      border: 1px solid #e5e7eb;
+    }
+
+    .order-row {
+      transition: all 0.2s ease;
+    }
+
+    .order-row:hover {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-primary {
+      background: linear-gradient(135deg, #e11d48 0%, #f59e42 100%);
+      color: white;
+    }
+
+    .badge-finalizado {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .product-list {
+      max-height: none;
+      overflow-y: visible;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      background: #f8fafc;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .product-item:hover {
+      background: #f1f5f9;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .btn-restore {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-restore:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-delete:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Animações */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .stats-container {
+        padding: 1rem;
+      }
+      
+      .table-container {
+        font-size: 0.875rem;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 font-sans min-h-screen text-gray-800">
+  <header class="bg-white/95 backdrop-blur-lg shadow-2xl sticky top-0 z-50 border-b border-gray-200/60">
+    <div class="w-full mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo e título -->
+      <a href="/admin/controle.html" class="flex items-center gap-4 group">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg flex items-center justify-center w-16 h-16 overflow-hidden border-2 border-gray-100 group-hover:scale-105 group-hover:shadow-xl transition-all duration-300">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-12 h-12 rounded-xl">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl md:text-3xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            Moovy Admin
+          </span>
+          <span class="text-sm font-semibold text-gray-500 -mt-1">Pedidos Finalizados</span>
+        </div>
+      </a>
+      
+      <!-- Navegação principal -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <!-- Breadcrumb melhorado -->
+        <div class="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-xl border border-gray-200">
+          <a href="/admin/controle.html" class="text-gray-600 hover:text-primary transition-colors font-medium flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+            </svg>
+            Dashboard
+          </a>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          <span class="text-primary font-semibold">Finalizados</span>
+        </div>
+
+        <!-- Links de navegação rápida -->
+        <div class="flex items-center gap-2">
+        </div>
+
+        <!-- Botão de ações -->
+        <div class="flex items-center gap-3 ml-4 pl-4 border-l border-gray-200">
+          <a href="/" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-all duration-200 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+        </div>
+      </nav>
+      
+      <!-- Menu Mobile melhorado -->
+      <div class="lg:hidden flex items-center gap-2">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" title="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile dropdown -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 shadow-lg">
+      <div class="px-6 py-4 space-y-3">
+        <a href="/admin/controle.html" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+          </svg>
+          Dashboard
+        </a>
+        <div class="border-t border-gray-200 pt-3">
+          <a href="/" class="block px-4 py-2 rounded-lg text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ver Site
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="w-full mx-auto py-4 px-6">
+    <!-- Cabeçalho da Página -->
+    <div class="text-center mb-6 fade-in-up">
+    </div>
+
+    <!-- Feedback Message -->
+    <div id="feedbackMsg" class="hidden text-center mb-4 p-3 rounded-lg"></div>
+
+    <!-- Tabela de Pedidos -->
+    <div class="table-container fade-in-up">
+      <div class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-3">
+        <h3 class="text-lg font-bold flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Pedidos Finalizados
+        </h3>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-full">
+          <thead class="bg-gray-50 border-b-2 border-gray-200">
+            <tr>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                  </svg>
+                  Pedido
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  Cliente
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  Endereço
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                  Produtos
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                  </svg>
+                  Qtd
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Valor
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a4 4 0 118 0v4m-4 6v6m-4-6h8" />
+                  </svg>
+                  Data
+                </div>
+              </th>
+              <th class="py-3 px-4 text-left font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Status
+                </div>
+              </th>
+              <th class="py-3 px-4 text-center font-bold text-gray-900 text-xs uppercase tracking-wider">
+                <div class="flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                  </svg>
+                  Ações
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="finalizadosLista" class="bg-white divide-y divide-gray-200">
+            <!-- Pedidos serão carregados via JS -->
+          </tbody>
+        </table>
+        
+        <!-- Estado vazio -->
+        <div id="estadoVazio" class="hidden text-center py-16">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="text-xl font-semibold text-gray-500 mb-2">Nenhum pedido finalizado</h3>
+          <p class="text-gray-400">Não há pedidos finalizados para exibir no momento.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-gradient-to-br from-primary via-gray-900 to-secondary text-gray-200 pt-8 pb-4 mt-12 shadow-inner w-full">
+    <div class="w-full text-center text-gray-400 mt-6 text-sm px-2 md:px-8">
+      <p>&copy; 2025 <span class="text-secondary font-bold">Moovy Oficial</span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Menu mobile toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fechar menu mobile ao clicar em um link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Fechar menu mobile ao clicar fora dele
+    document.addEventListener('click', function(event) {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      
+      if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+  </script>
+  
+  <script type="module" src="/admin/finalizados.js"></script>
+</body>
+</html>

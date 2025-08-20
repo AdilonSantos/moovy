@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Carrinho - Moovy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .error { background: #ffe6e6; border: 1px solid #ff9999; }
+        .success { background: #e6ffe6; border: 1px solid #99ff99; }
+    </style>
+</head>
+<body>
+    <h1>Debug Carrinho - Moovy</h1>
+    
+    <div class="debug">
+        <h3>Controles</h3>
+        <button onclick="testarAdicionarProduto()">Adicionar Produto ID 20</button>
+        <button onclick="testarAlterarQuantidade(20, 'Única', 'Único', 1)">+1 Quantidade</button>
+        <button onclick="testarAlterarQuantidade(20, 'Única', 'Único', -1)">-1 Quantidade</button>
+        <button onclick="testarRemoverProduto(20, 'Única', 'Único')">Remover Produto</button>
+        <button onclick="limparCarrinho()">Limpar Carrinho</button>
+        <button onclick="verCarrinho()">Ver Carrinho</button>
+        <button onclick="irProduto()">Ir para Produto ID 20</button>
+        <button onclick="irCarrinho()">Ir para Carrinho</button>
+    </div>
+    
+    <div id="status" class="debug">
+        <h3>Status:</h3>
+        <p>Aguardando ação...</p>
+    </div>
+    
+    <div id="carrinho-conteudo" class="debug">
+        <h3>Conteúdo do Carrinho:</h3>
+        <p>Aguardando verificação...</p>
+    </div>
+
+    <script type="module">
+        // Importar API para usar as mesmas funções
+        import * as api from './js/api.js';
+        
+        window.testarAdicionarProduto = function() {
+            try {
+                const produto = {
+                    id: 20,
+                    nome: "short",
+                    imagem: "1754341049202.jpeg",
+                    valor: 150,
+                    corSelecionada: "Única",
+                    tamanhoSelecionado: "Único",
+                    categoria: "Destaque",
+                    descricao: "Roupas que destacam sua personalidade.",
+                    qtd: 1
+                };
+                
+                let carrinho = api.getCarrinho();
+                carrinho.push(produto);
+                api.setCarrinho(carrinho);
+                
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="success">✅ Produto adicionado com sucesso!</p>';
+                verCarrinho();
+            } catch (error) {
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="error">❌ Erro ao adicionar: ' + error.message + '</p>';
+            }
+        }
+        
+        window.testarAlterarQuantidade = function(id, cor, tamanho, delta) {
+            try {
+                api.alterarQuantidadeCarrinho(id, cor, tamanho, delta);
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="success">✅ Quantidade alterada (' + (delta > 0 ? '+' : '') + delta + ')!</p>';
+                verCarrinho();
+            } catch (error) {
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="error">❌ Erro ao alterar quantidade: ' + error.message + '</p>';
+            }
+        }
+        
+        window.testarRemoverProduto = function(id, cor, tamanho) {
+            try {
+                api.removerDoCarrinho(id, cor, tamanho);
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="success">✅ Produto removido!</p>';
+                verCarrinho();
+            } catch (error) {
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="error">❌ Erro ao remover: ' + error.message + '</p>';
+            }
+        }
+        
+        window.limparCarrinho = function() {
+            try {
+                api.limparCarrinho();
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="success">✅ Carrinho limpo!</p>';
+                verCarrinho();
+            } catch (error) {
+                document.getElementById('status').innerHTML = '<h3>Status:</h3><p class="error">❌ Erro ao limpar: ' + error.message + '</p>';
+            }
+        }
+        
+        window.verCarrinho = function() {
+            try {
+                const carrinho = api.getCarrinho();
+                document.getElementById('carrinho-conteudo').innerHTML = 
+                    '<h3>Conteúdo do Carrinho (' + carrinho.length + ' itens):</h3>' +
+                    '<pre>' + JSON.stringify(carrinho, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('carrinho-conteudo').innerHTML = '<h3>Conteúdo do Carrinho:</h3><p class="error">❌ Erro: ' + error.message + '</p>';
+            }
+        }
+        
+        window.irProduto = function() {
+            window.location.href = '/produto.html?id=20';
+        }
+        
+        window.irCarrinho = function() {
+            window.location.href = '/carrinho.html';
+        }
+        
+        // Verificar carrinho automaticamente ao carregar
+        verCarrinho();
+    </script>
+</body>
+</html>

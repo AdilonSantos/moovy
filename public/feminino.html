@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovy Oficial - Coleção Feminina</title>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <script type="module" src="/js/main.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',
+            secondary: '#e11d48',
+            accent: '#f59e42',
+            brand: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          boxShadow: {
+            'brand': '0 4px 24px 0 rgba(225,29,72,0.10)',
+            'glow': '0 0 30px rgba(225,29,72,0.3)',
+            'elegant': '0 20px 40px rgba(0,0,0,0.1)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.8s ease-out',
+            'bounce-slow': 'bounce 3s infinite',
+            'pulse-slow': 'pulse 4s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 2s infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(50px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' }
+            }
+          }
+        },
+      },
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/responsive-modern.css">
+  <style>
+    /* Background ultra-moderno */
+    .gradient-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 35%, #cbd5e1 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(30, 41, 59, 0.1), transparent 70%),
+                  radial-gradient(circle at 80% 20%, rgba(225, 29, 72, 0.05), transparent 50%),
+                  radial-gradient(circle at 40% 80%, rgba(245, 158, 66, 0.05), transparent 50%);
+      pointer-events: none;
+    }
+    
+    /* Ultra-modern glassmorphism styles */
+    .glass {
+      background: rgba(255, 255, 255, 0.25);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(225, 29, 72, 0.15);
+    }
+    
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.6s;
+      z-index: 1;
+    }
+    
+    .card-shine:hover::before {
+      left: 100%;
+    }
+    
+    /* Botão primário ultra-moderno */
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d48, #f59e42);
+      color: white;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
+      transition: all 0.3s ease;
+      border: none;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(225, 29, 72, 0.4);
+    }
+    
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Cores customizadas */
+    .text-primary { color: #1e293b; }
+    .text-secondary { color: #64748b; }
+    .text-accent { color: #e11d48; }
+  </style>
+</head>
+<body class="gradient-bg font-sans min-h-screen w-full text-gray-800 relative">
+
+  <!-- Ultra-modern header -->
+  <header class="bg-gray-100 shadow-xl sticky top-0 z-50 w-full border-b border-gray-300 animate-fade-in">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-4 group hover-lift">
+        <div class="bg-white rounded-2xl shadow-lg flex items-center justify-center w-14 h-14 overflow-hidden group-hover:shadow-glow transition-all duration-300">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-10 h-10 rounded-xl transition-transform duration-300 group-hover:scale-110">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl md:text-3xl font-black tracking-wide text-primary group-hover:text-secondary transition-colors duration-300">Moovy</span>
+          <span class="text-sm font-medium text-secondary">Feminino</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav id="nav" class="hidden lg:flex gap-8 text-base font-semibold">
+        <a href="/" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Home</a>
+        <a href="/feminino.html" class="relative px-4 py-2 rounded-xl bg-white/30 border border-white/30 text-secondary font-bold">Feminino</a>
+        <a href="/masculino.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Masculino</a>
+        <a href="/carrinho.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13h.01M19 13h.01M7 21a2 2 0 100-4 2 2 0 000 4zM19 21a2 2 0 100-4 2 2 0 000 4z" />
+          </svg>
+          Carrinho
+        </a>
+        <!-- Botão Admin (oculto por padrão) -->
+        <a id="admin-btn" href="http://localhost:3000/admin/login.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-red-500/20 text-red-600 hover:text-red-700 items-center gap-2 hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Admin
+        </a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <!-- Botão Carrinho Mobile -->
+      <a href="/carrinho.html" class="inline-flex items-center gap-2 lg:hidden ml-2 p-3 rounded-xl glass hover:bg-white/30 transition-all duration-300" title="Carrinho">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13h.01M19 13h.01M7 21a2 2 0 100-4 2 2 0 000 4zM19 21a2 2 0 100-4 2 2 0 000 4z" />
+        </svg>
+        <span id="carrinho-badge-mobile" class="carrinho-badge inline-block ml-1 bg-secondary text-white text-xs rounded-full px-2 py-0.5 align-middle" style="display:none"></span>
+      </a>
+      <button id="menu-btn" class="lg:hidden p-3 rounded-xl glass hover:bg-white/30 transition-all duration-300" title="Abrir menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Produtos Femininos -->
+  <main class="max-w-7xl mx-auto px-6 pb-20">
+    <!-- Filtros modernos -->
+  <div class="mb-0 animate-on-scroll flex justify-center">
+  <div class="glass rounded-2xl p-2 mb-8 max-w-7xl w-full">
+        <div class="flex flex-wrap gap-4 justify-center">
+          <div class="w-full flex flex-col gap-4 items-center md:flex-row md:justify-center md:gap-6">
+            <label for="filtro-feminino-categoria" class="block text-xs font-semibold text-gray-700 mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+              Categoria
+            </label>
+              <select id="filtro-feminino-categoria" title="Selecionar categoria" class="rounded-lg px-3 py-2 text-base focus:ring-2 focus:ring-secondary w-64">
+              <option value="" class="option-small">Todas as categorias</option>
+              <option value="Calça">Calças</option>
+              <option value="Destaque">Destaques</option>
+              <option value="Legging">Leggings</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Blusa">Blusas</option>
+              <option value="Camisa">Camisas</option>
+              <option value="Camiseta">Camisetas</option>
+              <option value="Vestido">Vestidos</option>
+              <option value="Saia">Saias</option>
+              <option value="Jaqueta">Jaquetas</option>
+              <option value="Casaco">Casacos</option>
+              <option value="Moletom">Moletons</option>
+              <option value="Top">Tops</option>
+              <option value="Body">Bodys</option>
+              <option value="Conjunto">Conjuntos</option>
+              <option value="Bermuda">Bermudas</option>
+              <option value="Regata">Regatas</option>
+              <option value="Polo">Polos</option>
+              <option value="Social">Social</option>
+              <option value="Esportivo">Esportivo</option>
+              <option value="Íntimo">Íntimos</option>
+              <option value="Acessório">Acessórios</option>
+            </select>
+              <input id="filtro-feminino-preco" type="number" min="0" step="0.01" placeholder="Preço máximo" class="rounded-lg px-3 py-2 text-base focus:ring-2 focus:ring-accent w-64" />
+          </div>
+        </div>
+      </div>
+  <style>
+  .filter-grid { justify-items: center; align-items: center; }
+  .option-small { font-size: 0.92em; }
+    /* Filtros padrão (igual index) */
+    .filter-select {
+      background: rgba(255,255,255,0.7);
+      box-shadow: 0 2px 12px 0 rgba(30,41,59,0.06);
+      border-radius: 0.75rem;
+      border-width: 1.5px;
+      outline: none;
+      transition: box-shadow 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .filter-select:focus, .filter-select:hover {
+      background: #fff;
+      box-shadow: 0 6px 24px 0 rgba(225,29,72,0.10), 0 0 0 2px #f59e42;
+      border-color: #e11d48;
+    }
+    .filter-select option {
+      background: #fff;
+      color: #1e293b;
+    }
+    @media (max-width: 768px) {
+      .responsive-filters { padding: 1rem; }
+      .filter-select { font-size: 1rem; padding: 0.75rem 1.5rem; }
+    }
+  </style>
+    </div>
+
+    <!-- Grid de produtos -->
+    <div id="produtos-feminino" class="products-grid">
+      <!-- Produtos femininos serão carregados aqui via JS -->
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      let todos = [];
+      let produtos = [];
+      let carregando = false; // Flag para evitar múltiplos carregamentos
+
+      // Função para formatação brasileira de moeda
+      function formatarMoeda(valor) {
+        if (typeof valor !== 'number' || isNaN(valor)) {
+          return 'R$ 0,00';
+        }
+        return `R$ ${valor.toFixed(2).replace('.', ',')}`;
+      }
+
+      // Função para formatação de parcelas
+      function formatarMoedaParcelas(valor, parcelas) {
+        if (typeof valor !== 'number' || isNaN(valor) || !parcelas || parcelas <= 1) {
+          return '';
+        }
+        const valorParcela = valor / Number(parcelas);
+        return `ou ${parcelas}x de ${formatarMoeda(valorParcela)}`;
+      }
+
+      // Função de renderização
+      function renderCard(produto) {
+        // Verificar se está esgotado baseado no campo cores_tamanhos (igual index.html)
+        let esgotado = true;
+        if (produto.cores_tamanhos && Array.isArray(produto.cores_tamanhos)) {
+          esgotado = produto.cores_tamanhos.length === 0 || 
+                     produto.cores_tamanhos.every(item => !item.qtd || item.qtd <= 0);
+        } else {
+          esgotado = true;
+        }
+        return `
+        <div class="group glass rounded-3xl overflow-hidden hover-lift card-shine transition-all duration-300">
+          <div class="aspect-w-1 aspect-h-1 bg-gray-200 rounded-t-3xl overflow-hidden relative">
+            ${produto.imagem ? 
+              `<img src="/imagem/${produto.imagem}" alt="${produto.nome}" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">` :
+              `<div class="w-full h-64 bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center">
+                <span class="text-4xl">👕</span>
+              </div>`
+            }
+            ${esgotado ? '<div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">Esgotado</div>' : ''}
+            ${produto.destaque === 'sim' ? 
+              `<div class="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-secondary to-accent text-white text-xs font-bold rounded-full">
+                DESTAQUE
+              </div>` : ''
+            }
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-primary mb-2 group-hover:text-secondary transition-colors duration-300">${produto.nome}</h3>
+            <div class="mb-4">
+              <p class="text-xl font-black text-neutral-800">${formatarMoeda(parseFloat(produto.valor))}</p>
+              ${formatarMoedaParcelas(parseFloat(produto.valor), produto.parcelas) ? 
+                `<p class="text-sm text-neutral-800">${formatarMoedaParcelas(parseFloat(produto.valor), produto.parcelas)}</p>` 
+                : ''
+              }
+            </div>
+            <button class="w-full px-4 py-3 bg-gradient-to-r from-secondary to-accent text-white font-semibold rounded-xl hover:shadow-glow transition-all duration-300 hover-lift disabled:opacity-50 disabled:cursor-not-allowed" onclick="window.location.href='https://localhost/produto.html?id=${produto.id}'" ${esgotado ? 'disabled' : ''}>
+              <span class="flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13h.01M19 13h.01M7 21a2 2 0 100-4 2 2 0 000 4zM19 21a2 2 0 100-4 2 2 0 000 4z"/>
+                </svg>
+                ${esgotado ? 'Indisponível' : 'Comprar'}
+              </span>
+            </button>
+          </div>
+        </div>
+        `;
+      }
+
+      // Carregar produtos
+      async function carregarProdutos() {
+        if (carregando) return; // Evitar carregamentos duplos
+        carregando = true;
+        
+        try {
+          const response = await fetch('/api/produtos-publicos');
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const data = await response.json();
+          
+          todos = data;
+          // Filtrar apenas produtos femininos que NÃO sejam acessórios
+          produtos = todos.filter(p => {
+            const genero = (p.genero || '').toLowerCase();
+            const categoria = (p.categoria || '').toLowerCase().trim();
+            const isAcessorio = categoria === 'acessório' || categoria === 'acessorio' || categoria === 'acessórios' || categoria === 'acessorios';
+            return genero === 'feminino' && !isAcessorio;
+          });
+          filtrarRenderizar();
+        } catch (error) {
+          console.error('Erro ao carregar produtos:', error);
+          document.getElementById('produtos-feminino').innerHTML = `
+            <div class="col-span-full text-center py-16">
+              <div class="glass rounded-3xl p-8 max-w-md mx-auto animate-on-scroll">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-secondary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="text-xl font-bold text-primary mb-2">Erro ao carregar produtos</h3>
+                <p class="text-secondary">Tente recarregar a página. Erro: ${error.message}</p>
+              </div>
+            </div>
+          `;
+        } finally {
+          carregando = false;
+        }
+      }
+
+      function filtrarRenderizar() {
+        const precoFiltro = parseFloat(document.getElementById('filtro-feminino-preco').value);
+        const categoriaFiltro = document.getElementById('filtro-feminino-categoria').value;
+        
+        let filtrados = produtos.filter(p => {
+          const precoOk = isNaN(precoFiltro) || p.valor <= precoFiltro;
+          
+          // Melhorar comparação de categoria (case-insensitive e trim)
+          let categoriaOk = true;
+          if (categoriaFiltro) {
+            const categoriaExistente = (p.categoria || '').trim().toLowerCase();
+            const categoriaDesejada = categoriaFiltro.trim().toLowerCase();
+            categoriaOk = categoriaExistente === categoriaDesejada;
+          }
+          
+          return precoOk && categoriaOk;
+        });
+        
+        const container = document.getElementById('produtos-feminino');
+        if (filtrados.length) {
+          // Limpar o container primeiro
+          container.innerHTML = '';
+          
+          // Aguardar um frame para garantir que o DOM foi limpo
+          requestAnimationFrame(() => {
+            container.innerHTML = filtrados.map(renderCard).join('');
+            
+            // Adicionar animação de entrada após inserir os cards
+            container.querySelectorAll('.glass').forEach((card, index) => {
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(20px)';
+              card.style.animationDelay = `${index * 0.1}s`;
+              
+              // Forçar reflow e aplicar animação
+              card.offsetHeight;
+              card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          });
+        } else {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-16">
+              <div class="glass rounded-3xl p-8 max-w-md mx-auto animate-on-scroll">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-secondary mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <h3 class="text-xl font-bold text-primary mb-2">Nenhum produto encontrado</h3>
+                <p class="text-secondary">Tente ajustar os filtros de busca</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Event listeners com debounce
+      let timeoutId;
+      function debounceFiltrar() {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(filtrarRenderizar, 300);
+      }
+      
+      document.getElementById('filtro-feminino-preco').addEventListener('input', debounceFiltrar);
+      document.getElementById('filtro-feminino-categoria').addEventListener('change', filtrarRenderizar);
+
+      // Menu mobile toggle
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('open');
+        });
+      }
+
+      // Inicializar quando a página carregar (apenas uma vez)
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', carregarProdutos);
+      } else {
+        carregarProdutos();
+      }
+
+      // Combinação de teclas para mostrar botão admin (Ctrl + Shift + E)
+      document.addEventListener('keydown', function(event) {
+        if (event.ctrlKey && event.shiftKey && event.key === 'E') {
+          event.preventDefault();
+          const adminBtn = document.getElementById('admin-btn');
+          if (adminBtn) {
+            adminBtn.classList.toggle('hidden');
+            adminBtn.classList.toggle('flex');
+            
+            // Feedback visual
+            if (!adminBtn.classList.contains('hidden')) {
+              // Mostrar notificação discreta
+              const notification = document.createElement('div');
+              notification.className = 'fixed top-20 right-6 glass px-4 py-2 rounded-lg z-50 animate-fade-in';
+              notification.innerHTML = `
+                <div class="flex items-center gap-2 text-sm">
+                  <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                  <span class="text-red-600 font-medium">Modo Admin Ativado</span>
+                </div>
+              `;
+              document.body.appendChild(notification);
+              
+              // Remover notificação após 3 segundos
+              setTimeout(() => {
+                if (notification.parentNode) {
+                  notification.parentNode.removeChild(notification);
+                }
+              }, 3000);
+            }
+          }
+        }
+      });
+    </script>
+  </main>
+
+  <!-- Footer ultra-moderno -->
+  <footer class="relative z-10 bg-gradient-to-br from-primary via-slate-800 to-slate-900 text-white pt-16 pb-8">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="bg-white rounded-xl p-2 shadow-lg">
+              <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="w-12 h-12 rounded-lg object-contain">
+            </div>
+            <div>
+              <h3 class="text-3xl font-black text-white">Moovy</h3>
+              <p class="text-sm text-gray-300">Oficial</p>
+            </div>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">
+            Sua loja de moda online com as últimas tendências em roupas femininas e masculinas. 
+            Qualidade, estilo e preços justos.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xl font-bold mb-6 text-white">Navegação</h4>
+          <ul class="space-y-4">
+            <li><a href="/" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Home
+            </a></li>
+            <li><a href="/feminino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Moda Feminina
+            </a></li>
+            <li><a href="/masculino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Moda Masculina
+            </a></li>
+            <li><a href="/carrinho.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Carrinho
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xl font-bold mb-6 text-white">Contato</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-gray-300">
+              <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">WhatsApp</div>
+                <div class="text-sm text-gray-400">(71) 99605-0525</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 text-gray-300">
+              <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Email</div>
+                <div class="text-sm text-gray-400">moovycomercial@gmail.com</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/20 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-gray-400 text-sm">
+            © 2025 Moovy Oficial. Todos os direitos reservados.
+          </div>
+          <div class="flex gap-6 text-sm">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidade</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Termos de Uso</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Script do Menu Mobile -->
+  <script src="/js/mobile-menu.js"></script>
+  <script>
+    function atualizarCarrinhoMobile() {
+      let total = 0;
+      try {
+        const carrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
+        total = carrinho.reduce((sum, item) => sum + (item.qtd || 1), 0);
+      } catch {}
+      const badge = document.getElementById('carrinho-badge-mobile');
+      if (badge) {
+        badge.textContent = total > 0 ? total : '';
+        badge.style.display = total > 0 ? '' : 'none';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', atualizarCarrinhoMobile);
+    window.addEventListener('storage', atualizarCarrinhoMobile);
+    // Também atualiza ao adicionar/remover produto
+    window.atualizarCarrinhoMobile = atualizarCarrinhoMobile;
+  </script>
+  
+  <!-- Footer Dinâmico - Carrega dados de contato do admin -->
+  <script src="/js/footer-dinamico.js"></script>
+  
+  <!-- Navbar Dinâmico - Carrega nome da loja do admin -->
+  <script src="/js/navbar-dinamico.js"></script>
+</body>
+</html>

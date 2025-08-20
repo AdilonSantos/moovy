@@ -1,0 +1,180 @@
+Webhook: Pedido encontrado: {"id":171,"cliente_id":29,"produtos":"[{\"id\":35,\"nome\":\"short\",\"imagem\":\"1755494282559.jpeg\",\"valor\":222,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"dfd\",\"qtd\":2}]","valor_total":444,"status":"aprovado","data":"2025-08-19T00:57:04.672Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457632"}
+Webhook: Iniciando atualização de estoque para pedido 171
+Webhook: Produtos do pedido: [{"id":35,"nome":"short","imagem":"1755494282559.jpeg","valor":222,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"dfd","qtd":2}]
+Webhook: Atualizando item: {"id":35,"nome":"short","imagem":"1755494282559.jpeg","valor":222,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"dfd","qtd":2}
+Webhook: Buscando produto id 35
+Webhook: Produto encontrado no estoque: {"id":35,"cores_tamanhos":"Branco P 2"}
+Webhook: Atualizando estoque para produto 35 com []
+Webhook: Estoque atualizado e banco fechado para pedido 171
+Webhook: Status do pedido atualizado para Aprovado: 171 Erro: null
+Webhook: Pedido encontrado: {"id":172,"cliente_id":29,"produtos":"[{\"id\":36,\"nome\":\"Calça\",\"imagem\":\"1755494349495.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Shorts\",\"descricao\":\"asa\",\"qtd\":2}]","valor_total":222,"status":"aprovado","data":"2025-08-19T01:02:33.679Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324455782"}
+Webhook: Iniciando atualização de estoque para pedido 172
+Webhook: Produtos do pedido: [{"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}]
+Webhook: Atualizando item: {"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}
+Webhook: Buscando produto id 36
+Webhook: Produto encontrado no estoque: {"id":36,"cores_tamanhos":"Azul P 2"}
+Webhook: Atualizando estoque para produto 36 com []
+Webhook: Estoque atualizado e banco fechado para pedido 172
+Webhook: Status do pedido atualizado para Aprovado: 172 Erro: null
+Webhook: Pedido encontrado: {"id":169,"cliente_id":29,"produtos":"[{\"id\":36,\"nome\":\"Calça\",\"imagem\":\"1755494349495.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Shorts\",\"descricao\":\"asa\",\"qtd\":2}]","valor_total":222,"status":"aprovado","data":"2025-08-19T00:49:42.844Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324455680"}
+Webhook: Iniciando atualização de estoque para pedido 169
+Webhook: Produtos do pedido: [{"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}]
+Webhook: Atualizando item: {"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}
+Webhook: Buscando produto id 36
+Webhook: Produto encontrado no estoque: {"id":36,"cores_tamanhos":"Branco P 2"}
+Webhook: Atualizando estoque para produto 36 com []
+Webhook: Estoque atualizado e banco fechado para pedido 169
+Webhook: Status do pedido atualizado para Aprovado: 169 Erro: null
+Webhook: Pedido encontrado: {"id":173,"cliente_id":29,"produtos":"[{\"id\":36,\"nome\":\"Calça\",\"imagem\":\"1755494349495.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Shorts\",\"descricao\":\"asa\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:06:31.928Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457724"}
+Webhook: Iniciando atualização de estoque para pedido 173
+Webhook: Produtos do pedido: [{"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":1}]
+Webhook: Atualizando item: {"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":1}
+Webhook: Buscando produto id 36
+Webhook: Produto encontrado no estoque: {"id":36,"cores_tamanhos":"[]"}
+Webhook: Atualizando estoque para produto 36 com []
+Webhook: Estoque atualizado e banco fechado para pedido 173
+Webhook: Status do pedido atualizado para Aprovado: 173 Erro: null
+Webhook: Pedido encontrado: {"id":170,"cliente_id":29,"produtos":"[{\"id\":35,\"nome\":\"short\",\"imagem\":\"1755494282559.jpeg\",\"valor\":222,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"dfd\",\"qtd\":2}]","valor_total":444,"status":"aprovado","data":"2025-08-19T00:53:24.646Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324455710"}
+Webhook: Iniciando atualização de estoque para pedido 170
+Webhook: Produtos do pedido: [{"id":35,"nome":"short","imagem":"1755494282559.jpeg","valor":222,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"dfd","qtd":2}]
+Webhook: Atualizando item: {"id":35,"nome":"short","imagem":"1755494282559.jpeg","valor":222,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"dfd","qtd":2}
+Webhook: Buscando produto id 35
+Webhook: Produto encontrado no estoque: {"id":35,"cores_tamanhos":"[]"}
+Webhook: Atualizando estoque para produto 35 com []
+Webhook: Estoque atualizado e banco fechado para pedido 170
+Webhook: Status do pedido atualizado para Aprovado: 170 Erro: null
+Webhook: Pedido encontrado: undefined
+Webhook: Pedido encontrado: {"id":174,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:13:20.741Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457764"}
+Webhook: Iniciando atualização de estoque para pedido 174
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"Azul P 2"}
+Webhook: Atualizando estoque para produto 37 com []
+Webhook: Estoque atualizado e banco fechado para pedido 174
+Webhook: Status do pedido atualizado para Aprovado: 174 Erro: null
+Webhook: Pedido encontrado: {"id":175,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:25:23.880Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457874"}
+Webhook: Iniciando atualização de estoque para pedido 175
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":2},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":2},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":1},{"cor":"Vermelho","tamanho":"P","qtd":2},{"cor":"Preto","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 175
+Webhook: Status do pedido atualizado para Aprovado: 175 Erro: null
+Webhook: Pedido encontrado: undefined
+Webhook: Pedido encontrado: undefined
+Webhook: Pedido encontrado: {"id":168,"cliente_id":29,"produtos":"[{\"id\":36,\"nome\":\"Calça\",\"imagem\":\"1755494349495.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Shorts\",\"descricao\":\"asa\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T00:38:41.593Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457526"}
+Webhook: Iniciando atualização de estoque para pedido 168
+Webhook: Produtos do pedido: [{"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":1}]
+Webhook: Atualizando item: {"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":1}
+Webhook: Buscando produto id 36
+Webhook: Produto encontrado no estoque: {"id":36,"cores_tamanhos":"Branco P 2"}
+Webhook: Atualizando estoque para produto 36 com []
+Webhook: Estoque atualizado e banco fechado para pedido 168
+Webhook: Status do pedido atualizado para Aprovado: 168 Erro: null
+Webhook: Pedido encontrado: {"id":176,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:33:11.678Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324457962"}
+Webhook: Iniciando atualização de estoque para pedido 176
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":1},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":2},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":0},{"cor":"Vermelho","tamanho":"P","qtd":2},{"cor":"Preto","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 176
+Webhook: Status do pedido atualizado para Aprovado: 176 Erro: null
+Webhook: Pedido encontrado: undefined
+Webhook: Pedido encontrado: undefined
+Webhook: Pedido encontrado: {"id":177,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Vermelho\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:46:49.591Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324456110"}
+Webhook: Iniciando atualização de estoque para pedido 177
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Vermelho","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Vermelho","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":2},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":0},{"cor":"Vermelho","tamanho":"P","qtd":1},{"cor":"Preto","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 177
+Webhook: Status do pedido atualizado para Aprovado: 177 Erro: null
+Webhook: Pedido encontrado: {"id":178,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Vermelho\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:48:34.150Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324458082"}
+Webhook: Iniciando atualização de estoque para pedido 178
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Vermelho","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Vermelho","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":1},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":0},{"cor":"Vermelho","tamanho":"P","qtd":0},{"cor":"Preto","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 178
+Webhook: Status do pedido atualizado para Aprovado: 178 Erro: null
+Webhook: Pedido encontrado: {"id":179,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Preto\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:52:14.289Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324456198"}
+Webhook: Iniciando atualização de estoque para pedido 179
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Preto","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Preto","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":0},{"cor":"Vermelho","tamanho":"P","qtd":0},{"cor":"Preto","tamanho":"P","qtd":1}]
+Webhook: Estoque atualizado e banco fechado para pedido 179
+Webhook: Status do pedido atualizado para Aprovado: 179 Erro: null
+Webhook: Pedido encontrado: {"id":180,"cliente_id":29,"produtos":"[{\"id\":37,\"nome\":\"Calça\",\"imagem\":\"1755565903315.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Preto\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Jaqueta\",\"descricao\":\"rete\",\"qtd\":1}]","valor_total":111,"status":"aprovado","data":"2025-08-19T01:54:43.615Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"rua teste\",\"numero\":\"123\",\"complemento\":\"teste2\",\"bairro\":\"pau da lima\",\"cidade\":\"SALVADOR\",\"uf\":\"ba\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324456234"}
+Webhook: Iniciando atualização de estoque para pedido 180
+Webhook: Produtos do pedido: [{"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Preto","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}]
+Webhook: Atualizando item: {"id":37,"nome":"Calça","imagem":"1755565903315.jpeg","valor":111,"parcelas":1,"corSelecionada":"Preto","tamanhoSelecionado":"P","categoria":"Jaqueta","descricao":"rete","qtd":1}
+Webhook: Buscando produto id 37
+Webhook: Produto encontrado no estoque: {"id":37,"cores_tamanhos":"[{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Vermelho\",\"tamanho\":\"P\",\"qtd\":0},{\"cor\":\"Preto\",\"tamanho\":\"P\",\"qtd\":1}]"}
+Webhook: Atualizando estoque para produto 37 com [{"cor":"Branco","tamanho":"P","qtd":0},{"cor":"Vermelho","tamanho":"P","qtd":0},{"cor":"Preto","tamanho":"P","qtd":0}]
+Webhook: Estoque atualizado e banco fechado para pedido 180
+Webhook: Status do pedido atualizado para Aprovado: 180 Erro: null
+Webhook: Pedido encontrado: {"id":181,"cliente_id":29,"produtos":"[{\"id\":36,\"nome\":\"Calça\",\"imagem\":\"1755494349495.jpeg\",\"valor\":111,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Shorts\",\"descricao\":\"asa\",\"qtd\":2}]","valor_total":222,"status":"aprovado","data":"2025-08-19T02:29:24.456Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324456476"}
+Webhook: Iniciando atualização de estoque para pedido 181
+Webhook: Produtos do pedido: [{"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}]
+Webhook: Atualizando item: {"id":36,"nome":"Calça","imagem":"1755494349495.jpeg","valor":111,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Shorts","descricao":"asa","qtd":2}
+Webhook: Buscando produto id 36
+Webhook: Produto encontrado no estoque: {"id":36,"cores_tamanhos":"Azul P 2"}
+Webhook: Atualizando estoque para produto 36 com []
+Webhook: Estoque atualizado e banco fechado para pedido 181
+Webhook: Status do pedido atualizado para Aprovado: 181 Erro: null
+Webhook: Pedido encontrado: {"id":187,"cliente_id":29,"produtos":"[{\"id\":41,\"nome\":\"short\",\"imagem\":\"1755624572476.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Sinta-se livre para se movimentar com conforto.\",\"qtd\":1}]","valor_total":200,"status":"aprovado","data":"2025-08-19T18:20:18.285Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1340589629"}
+Webhook: Iniciando atualização de estoque para pedido 187
+Webhook: Produtos do pedido: [{"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}]
+Webhook: Atualizando item: {"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}
+Webhook: Buscando produto id 41
+Webhook: Produto encontrado no estoque: {"id":41,"cores_tamanhos":"Branco P 2"}
+Webhook: Atualizando estoque para produto 41 com []
+Webhook: Estoque atualizado e banco fechado para pedido 187
+Webhook: Status do pedido atualizado para Aprovado: 187 Erro: null
+Webhook: Pedido encontrado: {"id":188,"cliente_id":29,"produtos":"[{\"id\":42,\"nome\":\"short\",\"imagem\":\"1755627748918.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Seu treino começa com a roupa certa. Vista-se para o sucesso.\",\"qtd\":1}]","valor_total":200,"status":"aprovado","data":"2025-08-19T18:24:00.016Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1324468140"}
+Webhook: Iniciando atualização de estoque para pedido 188
+Webhook: Produtos do pedido: [{"id":42,"nome":"short","imagem":"1755627748918.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Seu treino começa com a roupa certa. Vista-se para o sucesso.","qtd":1}]
+Webhook: Atualizando item: {"id":42,"nome":"short","imagem":"1755627748918.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Seu treino começa com a roupa certa. Vista-se para o sucesso.","qtd":1}
+Webhook: Buscando produto id 42
+Webhook: Produto encontrado no estoque: {"id":42,"cores_tamanhos":"[{\"cor\":\"Azul\",\"tamanho\":\"P\",\"qtd\":2},{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 42 com [{"cor":"Azul","tamanho":"P","qtd":1},{"cor":"Branco","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 188
+Webhook: Status do pedido atualizado para Aprovado: 188 Erro: null
+Webhook: Pedido encontrado: {"id":185,"cliente_id":29,"produtos":"[{\"id\":41,\"nome\":\"short\",\"imagem\":\"1755624572476.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Sinta-se livre para se movimentar com conforto.\",\"qtd\":1}]","valor_total":200,"status":"aprovado","data":"2025-08-19T17:30:36.370Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1340575747"}
+Webhook: Iniciando atualização de estoque para pedido 185
+Webhook: Produtos do pedido: [{"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}]
+Webhook: Atualizando item: {"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}
+Webhook: Buscando produto id 41
+Webhook: Produto encontrado no estoque: {"id":41,"cores_tamanhos":"Azul P 1"}
+Webhook: Atualizando estoque para produto 41 com []
+Webhook: Estoque atualizado e banco fechado para pedido 185
+Webhook: Status do pedido atualizado para Aprovado: 185 Erro: null
+Webhook: Pedido encontrado: {"id":189,"cliente_id":29,"produtos":"[{\"id\":41,\"nome\":\"short\",\"imagem\":\"1755624572476.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Sinta-se livre para se movimentar com conforto.\",\"qtd\":1},{\"id\":42,\"nome\":\"short\",\"imagem\":\"1755627748918.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Azul\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Seu treino começa com a roupa certa. Vista-se para o sucesso.\",\"qtd\":1}]","valor_total":400,"status":"aprovado","data":"2025-08-19T18:26:18.594Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1340589745"}
+Webhook: Iniciando atualização de estoque para pedido 189
+Webhook: Produtos do pedido: [{"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1},{"id":42,"nome":"short","imagem":"1755627748918.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Seu treino começa com a roupa certa. Vista-se para o sucesso.","qtd":1}]
+Webhook: Atualizando item: {"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}
+Webhook: Buscando produto id 41
+Webhook: Produto encontrado no estoque: {"id":41,"cores_tamanhos":"[]"}
+Webhook: Atualizando estoque para produto 41 com []
+Webhook: Atualizando item: {"id":42,"nome":"short","imagem":"1755627748918.jpeg","valor":200,"parcelas":1,"corSelecionada":"Azul","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Seu treino começa com a roupa certa. Vista-se para o sucesso.","qtd":1}
+Webhook: Buscando produto id 42
+Webhook: Produto encontrado no estoque: {"id":42,"cores_tamanhos":"[{\"cor\":\"Azul\",\"tamanho\":\"P\",\"qtd\":1},{\"cor\":\"Branco\",\"tamanho\":\"P\",\"qtd\":2}]"}
+Webhook: Atualizando estoque para produto 42 com [{"cor":"Azul","tamanho":"P","qtd":0},{"cor":"Branco","tamanho":"P","qtd":2}]
+Webhook: Estoque atualizado e banco fechado para pedido 189
+Webhook: Status do pedido atualizado para Aprovado: 189 Erro: null
+Webhook: Pedido encontrado: {"id":186,"cliente_id":29,"produtos":"[{\"id\":41,\"nome\":\"short\",\"imagem\":\"1755624572476.jpeg\",\"valor\":200,\"parcelas\":1,\"corSelecionada\":\"Branco\",\"tamanhoSelecionado\":\"P\",\"categoria\":\"Destaque\",\"descricao\":\"Sinta-se livre para se movimentar com conforto.\",\"qtd\":1}]","valor_total":200,"status":"aprovado","data":"2025-08-19T17:43:36.864Z","data_finalizado":null,"tipo_pagamento":"cartao","valor_compra_total":0,"endereco_entrega":"{\"rua\":\"Rua das Araras\",\"numero\":\"1064\",\"complemento\":\"ap 201\",\"bairro\":\"Imbuí\",\"cidade\":\"Salvador\",\"uf\":\"BA\",\"cep\":\"41720-010\"}","pagbank_order_id":null,"pagbank_charge_id":null,"pagbank_status":null,"pagbank_payment_method":null,"pagbank_installments":1,"pagbank_qr_code":null,"pagbank_pix_expiration":null,"pagbank_response":null,"payment_processed_at":null,"cliente_dados":null,"pagamento_id":"1340588683"}
+Webhook: Iniciando atualização de estoque para pedido 186
+Webhook: Produtos do pedido: [{"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}]
+Webhook: Atualizando item: {"id":41,"nome":"short","imagem":"1755624572476.jpeg","valor":200,"parcelas":1,"corSelecionada":"Branco","tamanhoSelecionado":"P","categoria":"Destaque","descricao":"Sinta-se livre para se movimentar com conforto.","qtd":1}
+Webhook: Buscando produto id 41
+Webhook: Produto encontrado no estoque: {"id":41,"cores_tamanhos":"[]"}
+Webhook: Atualizando estoque para produto 41 com []
+Webhook: Estoque atualizado e banco fechado para pedido 186
+Webhook: Status do pedido atualizado para Aprovado: 186 Erro: null

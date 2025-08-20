@@ -1,0 +1,28 @@
+# Guia rápido para instalar e rodar ngrok no Windows
+
+1. Baixe o ngrok:
+   - Acesse https://ngrok.com/download
+   - Baixe a versão para Windows (ZIP)
+   - Extraia o arquivo ngrok.exe para uma pasta, por exemplo: C:\ngrok
+
+2. (Opcional) Adicione ngrok ao PATH:
+   - Clique com o direito em 'Este Computador' > Propriedades > Configurações Avançadas do Sistema > Variáveis de Ambiente
+   - Em 'Path', clique em Editar e adicione: C:\ngrok
+   - Assim, você pode rodar ngrok de qualquer pasta no terminal
+
+3. Autentique seu ngrok (apenas na primeira vez):
+   - Crie uma conta gratuita em https://ngrok.com/
+   - No dashboard, copie seu token de autenticação
+   - No terminal, execute:
+     ngrok config add-authtoken SEU_TOKEN_AQUI
+
+4. Rode o ngrok apontando para seu servidor HTTPS local (porta 443):
+   - No terminal, execute:
+     ngrok http 443
+   - Será exibida uma URL pública, ex: https://xxxx.ngrok.io
+
+5. Configure o webhook no Mercado Pago:
+   - No painel do Mercado Pago, cadastre a URL:
+     https://xxxx.ngrok.io/webhook/mercadopago
+
+Pronto! Agora o Mercado Pago conseguirá acessar seu webhook local.

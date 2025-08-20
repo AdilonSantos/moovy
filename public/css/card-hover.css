@@ -1,0 +1,15 @@
+/* Remove borda padrão e deixa apenas o box-shadow preto ultra fino no hover dos cards */
+.card-home:hover {
+  border: none !important;
+  box-shadow: 0 0 0 0.5px #000 !important;
+}
+.card-home:hover, .card-home:focus, .card-home:active {
+  border: none !important;
+  box-shadow: 0 0 0 0.5px #000 !important;
+}
+
+/* Borda preta fina no hover dos cards da página feminino */
+.card-feminino:hover, .card-feminino:focus, .card-feminino:active {
+  border: 1.5px solid #000 !important;
+  box-shadow: 0 0 0 1px #000 !important;
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovy Oficial - Login</title>
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <script src="https://cdn.jsdelivr.net/npm/@twind/core@1.1.3/shim.js"></script>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovy Oficial - Login</title>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <!-- TAILWIND CDN + custom theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b', // azul escuro
+            secondary: '#e11d48', // rosa vibrante
+            accent: '#f59e42', // laranja suave
+            brand: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          boxShadow: {
+            'brand': '0 4px 24px 0 rgba(225,29,72,0.10)',
+          },
+        },
+      },
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/responsive-modern.css">
+</head>
+<body class="bg-white font-sans min-h-screen w-full text-gray-800">
+  <header class="bg-gray-100 shadow-xl sticky top-0 z-50 w-full border-b border-gray-300 animate-fade-in">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-4 group hover-lift">
+        <div class="bg-white rounded-2xl shadow-lg flex items-center justify-center w-14 h-14 overflow-hidden group-hover:shadow-glow transition-all duration-300">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-10 h-10 rounded-xl transition-transform duration-300 group-hover:scale-110">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-2xl md:text-3xl font-black tracking-wide text-primary group-hover:text-secondary transition-colors duration-300">Moovy</span>
+          <span class="text-sm font-medium text-secondary">Login</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav id="nav" class="hidden lg:flex gap-8 text-base font-semibold">
+        <a href="/" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Home</a>
+        <a href="/feminino.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Feminino</a>
+        <a href="/masculino.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Masculino</a>
+        <a href="/cadastro.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary">Cadastro</a>
+        <a href="/login.html" class="relative px-4 py-2 rounded-xl bg-white/30 border border-white/30 text-secondary font-bold">Login</a>
+        <a href="/carrinho.html" class="relative px-4 py-2 rounded-xl transition-all duration-300 hover:bg-white/20 text-primary hover:text-secondary flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13h.01M19 13h.01M7 21a2 2 0 100-4 2 2 0 000 4zM19 21a2 2 0 100-4 2 2 0 000 4z" />
+          </svg>
+          Carrinho
+        </a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="menu-btn" class="lg:hidden p-3 rounded-xl glass hover:bg-white/30 transition-all duration-300" title="Abrir menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="bg-gradient-to-b from-white via-gray-50 to-gray-100 w-full min-h-[calc(100vh-120px)] rounded-none shadow-none mt-0 mb-0 overflow-visible flex flex-col">
+    <section class="w-full max-w-lg mx-auto px-2 md:px-8 py-10">
+      <h1 class="text-2xl md:text-3xl font-black text-center mb-10 text-primary tracking-wide uppercase drop-shadow">Login</h1>
+  <form id="login-form" class="bg-gray-200 rounded-xl shadow-lg p-8 flex flex-col gap-6">
+  <script type="module">
+    import { loginCliente } from '/js/api.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = form.email.value;
+          const senha = form.senha.value;
+          const res = await loginCliente({ email, senha });
+          if (res && (res.sucesso || res.success)) {
+            // Salva dados do cliente logado no localStorage
+            if (res.cliente) {
+              localStorage.setItem('cliente', JSON.stringify(res.cliente));
+            }
+            window.location.href = '/';
+          } else {
+            alert((res && (res.mensagem || res.error)) ? (res.mensagem || res.error) : 'Usuário ou senha inválidos.');
+          }
+        });
+      }
+    });
+  </script>
+        <div>
+          <label for="email" class="block text-sm font-semibold text-primary mb-1">E-mail</label>
+          <input type="email" id="email" name="email" required class="w-full p-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-accent shadow">
+        </div>
+        <div>
+          <label for="senha" class="block text-sm font-semibold text-primary mb-1">Senha</label>
+          <input type="password" id="senha" name="senha" required class="w-full p-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-accent shadow">
+        </div>
+        <button type="submit" class="bg-gradient-to-r from-accent to-secondary text-white px-6 py-3 rounded-lg font-bold shadow hover:scale-105 hover:from-secondary hover:to-accent transition-transform">Entrar</button>
+      </form>
+      <div class="text-center mt-4">
+        <a href="/cadastro.html" class="text-secondary font-semibold hover:underline">Não tem conta? Cadastre-se</a>
+      </div>
+    </section>
+  </main>
+  <!-- Footer ultra-moderno -->
+  <footer class="relative z-10 bg-gradient-to-br from-primary via-slate-800 to-slate-900 text-white pt-16 pb-8 mt-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <!-- Conteúdo principal do footer responsivo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+        
+        <!-- Logo e sobre -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="bg-white rounded-xl p-2 shadow-lg">
+              <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="w-12 h-12 rounded-lg object-contain">
+            </div>
+            <div>
+              <h3 class="text-3xl font-black text-white">Moovy</h3>
+              <p class="text-sm text-gray-300">Login</p>
+            </div>
+          </div>
+          <p class="text-gray-300 leading-relaxed mb-6">
+            Acesse sua conta na Moovy e aproveite uma experiência personalizada. 
+            Suas preferências, histórico e facilidades em um só lugar.
+          </p>
+        </div>
+
+        <!-- Links rápidos -->
+        <div>
+          <h4 class="text-xl font-bold mb-6 text-white">Navegação</h4>
+          <ul class="space-y-4">
+            <li><a href="/" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Home
+            </a></li>
+            <li><a href="/feminino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Moda Feminina
+            </a></li>
+            <li><a href="/masculino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Moda Masculina
+            </a></li>
+            <li><a href="/cadastro.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Cadastro
+            </a></li>
+          </ul>
+        </div>
+
+        <!-- Contato -->
+        <div>
+          <h4 class="text-xl font-bold mb-6 text-white">Contato</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-gray-300">
+              <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">WhatsApp</div>
+                <div class="text-sm text-gray-400">(71) 99605-0525</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 text-gray-300">
+              <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Email</div>
+                <div class="text-sm text-gray-400">moovycomercial@gmail.com</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Separador -->
+      <div class="border-t border-white/20 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <!-- Copyright -->
+          <div class="text-gray-400 text-sm">
+            © 2025 Moovy Oficial. Todos os direitos reservados.
+          </div>
+          
+          <!-- Links adicionais -->
+          <div class="flex gap-6 text-sm">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidade</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Termos de Uso</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Script do Menu Mobile -->
+  <script src="/js/mobile-menu.js"></script>
+  
+  <!-- Footer Dinâmico - Carrega dados de contato do admin -->
+  <script src="/js/footer-dinamico.js"></script>
+  
+  <!-- Navbar Dinâmico - Carrega nome da loja do admin -->
+  <script src="/js/navbar-dinamico.js"></script>
+</body>
+</html>

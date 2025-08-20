@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Footer Dinâmico - Moovy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e293b',
+                        secondary: '#e11d48',
+                        accent: '#f59e42',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 35%, #cbd5e1 100%);
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <div class="container mx-auto px-6 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h1 class="text-3xl font-bold text-primary mb-6">🧪 Teste do Footer Dinâmico</h1>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                <div class="flex items-center">
+                    <div class="ml-3">
+                        <p class="text-sm text-blue-700">
+                            Este footer será atualizado automaticamente com os dados inseridos na aba <strong>Contato</strong> do painel admin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-2">✅ Dados que são atualizados:</h3>
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        <li>• Nome da loja</li>
+                        <li>• Slogan da loja</li>
+                        <li>• Telefone WhatsApp</li>
+                        <li>• Email de contato</li>
+                        <li>• Telefone adicional (se diferente do WhatsApp)</li>
+                        <li>• Horário de atendimento</li>
+                        <li>• Instagram</li>
+                        <li>• Facebook</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-gray-800 mb-2">🔧 Como testar:</h3>
+                    <ol class="space-y-1 text-sm text-gray-600">
+                        <li>1. Acesse o <a href="/admin/perfil.html" class="text-blue-600 underline">painel admin</a></li>
+                        <li>2. Vá na aba "Contato"</li>
+                        <li>3. Preencha os campos</li>
+                        <li>4. Clique em "Salvar"</li>
+                        <li>5. Recarregue esta página</li>
+                        <li>6. Verifique o footer abaixo</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                <h3 class="font-semibold text-yellow-800 mb-2">📱 Console do Navegador</h3>
+                <p class="text-sm text-yellow-700">
+                    Abra o console do navegador (F12) para ver os logs detalhados do processo de carregamento e atualização do footer.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer para teste -->
+    <footer class="relative z-10 bg-gradient-to-br from-primary via-slate-800 to-slate-900 text-white pt-16 pb-8">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-secondary/20"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <!-- Conteúdo principal do footer responsivo -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Logo e sobre -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-white rounded-xl p-2 shadow-lg">
+                            <div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
+                                <span class="text-white font-bold text-xl">M</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-black text-white">Moovy</h3>
+                            <p class="text-sm text-gray-300">Oficial</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Sua loja de moda online com as últimas tendências em roupas femininas e masculinas. 
+                        Qualidade, estilo e preços justos.
+                    </p>
+                </div>
+
+                <!-- Links rápidos -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-white">Navegação</h4>
+                    <ul class="space-y-4">
+                        <li><a href="/" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Home
+                        </a></li>
+                        <li><a href="/feminino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Moda Feminina
+                        </a></li>
+                        <li><a href="/masculino.html" class="text-gray-300 hover:text-secondary transition-colors duration-300 flex items-center gap-2 text-base group">
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Moda Masculina
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Atendimento -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-white">Contato</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">WhatsApp</div>
+                                <div class="text-sm text-gray-400">(71) 99605-0525</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-300">
+                            <div class="bg-secondary/20 rounded-lg p-2 mt-1">
+                                <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">Email</div>
+                                <div class="text-sm text-gray-400">moovycomercial@gmail.com</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Separador -->
+            <div class="border-t border-white/20 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <!-- Copyright -->
+                    <div class="text-gray-400 text-sm">
+                        © 2025 Moovy Oficial. Todos os direitos reservados.
+                    </div>
+                    
+                    <!-- Links adicionais -->
+                    <div class="flex gap-6 text-sm">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Política de Privacidade</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Termos de Uso</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Footer Dinâmico - Carrega dados de contato do admin -->
+    <script src="/js/footer-dinamico.js"></script>
+</body>
+</html>

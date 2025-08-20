@@ -1,0 +1,36 @@
+/* Estilos personalizados para textos do banner rotativo Moovy */
+div.banner-text {
+  font-family: 'Poppins', Arial, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.7rem !important;
+  letter-spacing: 0.03em !important;
+  color: #e11d48 !important;
+  text-shadow: 0 2px 16px rgba(30,41,59,0.12), 0 1px 0 #fff !important;
+  background: rgba(255,255,255,0) !important;
+  /* background: linear-gradient(120deg, rgba(255,255,255,0.1) 10%, rgba(245,158,66,0.18) 60%, rgba(225,29,72,0.18) 100%) !important; */
+  /* background: linear-gradient(120deg, rgba(255,255,255,0.7) 10%, rgba(245,158,66,0.18) 60%, rgba(225,29,72,0.18) 100%) !important; */
+  /* background: linear-gradient(120deg, rgba(255,255,255,0.9) 10%, rgba(245,158,66,0.18) 60%, rgba(225,29,72,0.18) 100%) !important; */
+  border-radius: 1.5em !important;
+  padding: 0.7em 2.5em !important;
+  box-shadow: 0 8px 32px 0 rgba(30,41,59,0.22), 0 2px 8px 0 #e11d4866, 0 0 0 6px rgba(225,29,72,0.10) !important;
+  border: 2.5px solid rgba(255,255,255,0.65) !important;
+  display: inline-block !important;
+  margin-bottom: 0.2em !important;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1) !important;
+  backdrop-filter: blur(12px) brightness(1.13) !important;
+  -webkit-backdrop-filter: blur(12px) brightness(1.13) !important;
+  outline: 2.5px solid #fff8 !important;
+  outline-offset: 2px !important;
+  filter: drop-shadow(0 2px 16px #e11d4840);
+}
+div.banner-text span {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  font-size: 0.75em !important;
+}
+div.banner-text:hover {
+  background: linear-gradient(90deg, #fff, #e11d48 80%, #f59e42 100%) !important;
+  color: #fff !important;
+  text-shadow: 0 2px 24px #e11d48cc, 0 1px 0 #fff !important;
+  transform: scale(1.04) rotate(-1deg) !important;
+}

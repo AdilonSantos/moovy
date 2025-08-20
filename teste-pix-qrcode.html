@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste PIX QR Code - Moovy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { 
+            background: rgba(255, 255, 255, 0.25);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-md mx-auto">
+            <div class="glass rounded-3xl p-6 shadow-xl">
+                <div class="text-center mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Teste PIX QR Code</h1>
+                    <p class="text-gray-600 text-sm mt-2">Demonstração da funcionalidade PIX</p>
+                </div>
+
+                <!-- Formulário de teste -->
+                <div id="teste-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Valor do PIX</label>
+                        <input type="number" id="valor" value="150.00" step="0.01" placeholder="0.00" title="Valor em reais para o PIX" class="w-full border rounded-lg px-3 py-2">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+                        <input type="text" id="descricao" value="Pedido Moovy #12345" placeholder="Descrição do pagamento" title="Descrição que aparecerá no PIX" class="w-full border rounded-lg px-3 py-2">
+                    </div>
+
+                    <button onclick="gerarPixTeste()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition-all">
+                        Gerar PIX de Teste
+                    </button>
+                </div>
+
+                <!-- Resultado PIX -->
+                <div id="pix-resultado" class="hidden">
+                    <div class="text-center mb-4">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">PIX Gerado!</h3>
+                        <p class="text-sm text-gray-600">Escaneie o QR Code ou copie o código PIX</p>
+                    </div>
+
+                    <!-- Opções de visualização -->
+                    <div class="flex bg-gray-100 rounded-lg p-1 mb-4">
+                        <button onclick="mostrarQR()" id="btn-qr" class="flex-1 px-3 py-2 text-sm font-medium rounded-md bg-white text-green-600 shadow-sm">QR Code</button>
+                        <button onclick="mostrarCodigo()" id="btn-codigo" class="flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-500">Código PIX</button>
+                    </div>
+
+                    <!-- QR Code View -->
+                    <div id="view-qr" class="text-center">
+                        <div class="bg-white p-4 rounded-lg shadow border inline-block mb-3">
+                            <div id="qr-code" class="w-40 h-40 bg-gray-100 rounded flex items-center justify-center">
+                                <!-- QR Code será inserido aqui -->
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500">Abra o app do seu banco e escaneie o código</p>
+                    </div>
+
+                    <!-- Código PIX View -->
+                    <div id="view-codigo" class="hidden">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Código PIX:</label>
+                            <div class="flex items-center gap-2">
+                                <textarea id="pix-code" readonly placeholder="Código PIX será gerado aqui" title="Código PIX para pagamento" class="flex-1 border rounded-lg px-3 py-2 text-xs font-mono bg-gray-50 h-20 resize-none"></textarea>
+                                <button onclick="copiarCodigo()" id="btn-copiar" class="px-3 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm transition-all">
+                                    Copiar
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500">Cole este código no seu app de pagamento PIX</p>
+                        </div>
+                    </div>
+
+                    <!-- Timer e ações -->
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="text-center">
+                            <div id="timer" class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200 inline-block">
+                                Expira em 30:00
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Tempo limite para pagamento</p>
+                        </div>
+                        
+                        <button onclick="resetarTeste()" class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 rounded-lg transition-all">
+                            Gerar Novo PIX
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para gerar PIX de teste
+        function gerarPixTeste() {
+            const valor = document.getElementById('valor').value;
+            const descricao = document.getElementById('descricao').value;
+            
+            // Simular código PIX (normalmente viria do PagBank)
+            const pixCode = `00020126580014br.gov.bcb.pix0136${Math.random().toString(36).substring(2, 38)}0219${descricao}5204000053039865406${valor}5802BR5925MOOVY OFICIAL LTDA6008SALVADOR62070503***6304${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+            
+            // Esconder formulário e mostrar resultado
+            document.getElementById('teste-form').classList.add('hidden');
+            document.getElementById('pix-resultado').classList.remove('hidden');
+            
+            // Gerar QR Code
+            const qrCodeDiv = document.getElementById('qr-code');
+            qrCodeDiv.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(pixCode)}" alt="QR Code PIX" class="rounded">`;
+            
+            // Definir código PIX
+            document.getElementById('pix-code').value = pixCode;
+            
+            // Iniciar timer
+            iniciarTimer();
+        }
+        
+        // Alternar para QR Code
+        function mostrarQR() {
+            document.getElementById('view-qr').classList.remove('hidden');
+            document.getElementById('view-codigo').classList.add('hidden');
+            
+            document.getElementById('btn-qr').className = 'flex-1 px-3 py-2 text-sm font-medium rounded-md bg-white text-green-600 shadow-sm';
+            document.getElementById('btn-codigo').className = 'flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-500';
+        }
+        
+        // Alternar para código PIX
+        function mostrarCodigo() {
+            document.getElementById('view-qr').classList.add('hidden');
+            document.getElementById('view-codigo').classList.remove('hidden');
+            
+            document.getElementById('btn-codigo').className = 'flex-1 px-3 py-2 text-sm font-medium rounded-md bg-white text-green-600 shadow-sm';
+            document.getElementById('btn-qr').className = 'flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-500';
+        }
+        
+        // Copiar código PIX
+        function copiarCodigo() {
+            const pixCode = document.getElementById('pix-code');
+            const btn = document.getElementById('btn-copiar');
+            
+            navigator.clipboard.writeText(pixCode.value).then(() => {
+                btn.textContent = 'Copiado!';
+                btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+                btn.classList.add('bg-green-700');
+                
+                setTimeout(() => {
+                    btn.textContent = 'Copiar';
+                    btn.classList.remove('bg-green-700');
+                    btn.classList.add('bg-green-500', 'hover:bg-green-600');
+                }, 2000);
+            }).catch(() => {
+                alert('Erro ao copiar. Copie manualmente.');
+            });
+        }
+        
+        // Timer de expiração
+        function iniciarTimer() {
+            let tempoRestante = 30 * 60; // 30 minutos em segundos
+            const timerElement = document.getElementById('timer');
+            
+            const timer = setInterval(() => {
+                if (tempoRestante <= 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = 'PIX expirado';
+                    timerElement.className = 'text-sm font-medium text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200 inline-block';
+                    return;
+                }
+                
+                const minutos = Math.floor(tempoRestante / 60);
+                const segundos = tempoRestante % 60;
+                timerElement.textContent = `Expira em ${minutos}:${segundos.toString().padStart(2, '0')}`;
+                
+                tempoRestante--;
+            }, 1000);
+        }
+        
+        // Resetar teste
+        function resetarTeste() {
+            document.getElementById('teste-form').classList.remove('hidden');
+            document.getElementById('pix-resultado').classList.add('hidden');
+            
+            // Resetar para QR Code view
+            mostrarQR();
+        }
+    </script>
+</body>
+</html>

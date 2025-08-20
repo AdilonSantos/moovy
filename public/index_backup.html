@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moovy Oficial - Moda Feminina & Masculina</title>
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <script src="/js/cards-ultra-modernos.js"></script>
+  <link rel="icon" href="/imagem/Logomarca.jpeg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e293b',
+            secondary: '#e11d48',
+            accent: '#f59e42',
+            brand: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          boxShadow: {
+            'brand': '0 4px 24px 0 rgba(225,29,72,0.10)',
+            'glow': '0 0 30px rgba(225,29,72,0.3)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.8s ease-out',
+            'bounce-slow': 'bounce 3s infinite',
+            'pulse-slow': 'pulse 4s infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(50px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' }
+            }
+          }
+        },
+      },
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/cards-ultra-modernos.css">
+            primary: '#1e293b', // azul escuro
+            secondary: '#e11d48', // rosa vibrante
+            accent: '#f59e42', // laranja suave
+            'accent-dark': '#c2410c', // laranja mais escuro
+            brand: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+          },
+          boxShadow: {
+            'brand': '0 4px 24px 0 rgba(225,29,72,0.10)',
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="/css/card-hover.css">
+  <link rel="stylesheet" href="/css/banner-text.css?v=20250723b">
+  <link rel="stylesheet" href="/css/banner-desc.css?v=20250723">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white font-sans min-h-screen w-full text-gray-800">
+  <header class="bg-white/95 shadow-lg sticky top-0 z-50 w-full border-b border-gray-100">
+<div class="w-full flex justify-between items-center px-4 py-0.5 md:py-1 bg-primary/10 rounded-xl shadow-md">
+      <a href="/" class="flex items-center gap-4 group">
+        <div class="bg-white rounded-xl shadow flex items-center justify-center w-12 h-12 overflow-hidden group-hover:scale-105 transition-transform border border-gray-200">
+          <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="object-contain w-10 h-10 rounded-xl transition-transform duration-300 group-hover:scale-110">
+        </div>
+        <span class="text-2xl md:text-3xl font-black tracking-wide text-gray-900 group-hover:text-secondary transition">Moovy Oficial</span>
+      </a>
+      <nav id="nav" class="hidden md:flex gap-8 text-base font-semibold">
+        <a href="/" class="hover:text-secondary transition border-b-2 border-transparent hover:border-secondary pb-1">Home</a>
+        <a href="/feminino.html" class="hover:text-secondary transition border-b-2 border-transparent hover:border-secondary pb-1">Feminino</a>
+        <a href="/masculino.html" class="hover:text-secondary transition border-b-2 border-transparent hover:border-secondary pb-1">Masculino</a>
+        <a href="/cadastro.html" class="hover:text-secondary transition border-b-2 border-transparent hover:border-secondary pb-1">Cadastro</a>
+        <a href="/login.html" class="hover:text-secondary transition border-b-2 border-transparent hover:border-secondary pb-1">Login</a>
+        <a href="/carrinho.html" class="hover:text-secondary transition flex items-center gap-1 border-b-2 border-transparent hover:border-secondary pb-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10a1 1 0 00.95-.68L21 13M7 13V6a1 1 0 011-1h5a1 1 0 011 1v7" /></svg> Carrinho</a>
+        <button id="admin-login-btn" style="display:none" class="ml-2 px-2 py-1 text-xs rounded border border-secondary text-secondary bg-white hover:bg-secondary hover:text-white transition" title="Entrar como admin">Admin</button>
+      </nav>
+      <button id="menu-btn" class="md:hidden p-2 rounded hover:bg-secondary/10" title="Abrir menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </div>
+  </header>
+  <main class="bg-gradient-to-b from-white via-gray-50 to-gray-100 w-full min-h-[calc(100vh-120px)] rounded-none shadow-none mt-0 mb-0 overflow-visible flex flex-col">
+    <!-- Banner Carrossel Moderno -->
+    <section class="relative w-full max-w-7xl mx-auto mt-6 mb-12 rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/90 to-secondary/80 min-h-[320px] md:min-h-[480px] flex flex-col justify-center">
+      <div id="banner-carousel" class="relative w-full h-[320px] md:h-[480px] overflow-hidden rounded-3xl">
+        <!-- Slides são inseridos via JS -->
+        <div class="absolute inset-0 bg-black/40 z-10 pointer-events-none rounded-3xl"></div>
+      </div>
+      <button id="banner-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-secondary hover:text-white text-primary rounded-full p-2 shadow-lg transition-all duration-300 border-2 border-white/70 focus:outline-none focus:ring-2 focus:ring-secondary/50"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
+      <button id="banner-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-secondary hover:text-white text-primary rounded-full p-2 shadow-lg transition-all duration-300 border-2 border-white/70 focus:outline-none focus:ring-2 focus:ring-secondary/50"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="banner-dots"></div>
+    </section>
+    <!-- Produtos por Gênero -->
+    <section class="w-full px-2 md:px-8 py-10" id="produtos-por-genero">
+      <h2 class="text-xl md:text-3xl font-bold text-center mb-2 text-primary flex items-center justify-center gap-3">
+        <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="w-8 h-8 md:w-12 md:h-12 rounded-xl shadow border border-gray-200 bg-white inline-block align-middle">
+        <span>Moovy Moda Fitness</span>
+      </h2>
+      <div class="flex flex-col gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-secondary mb-4">Coleção Feminina</h3>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <select id="filtro-feminino-categoria" class="p-2 border border-gray-300 rounded w-36 text-[11px]">
+              <option value="">Todas as categorias</option>
+              <option value="Acessórios">Acessórios</option>
+              <option value="Bermuda">Bermuda</option>
+              <option value="Calça">Calça</option>
+              <option value="Camiseta">Camiseta</option>
+              <option value="Jaqueta">Jaqueta</option>
+              <option value="Legging">Legging</option>
+              <option value="Macacão">Macacão</option>
+              <option value="Regata">Regata</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Top">Top</option>
+            </select>
+            <input id="filtro-feminino-preco" type="number" min="0" step="0.01" placeholder="Preço máximo" class="p-2 border border-gray-300 rounded w-32 text-[11px]" />
+          </div>
+          <div id="produtos-feminino" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Os produtos femininos serão renderizados dinamicamente via JS -->
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-primary mb-4">Coleção Masculina</h3>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <select id="filtro-masculino-categoria" class="p-2 border border-gray-300 rounded w-36 text-[11px]">
+              <option value="">Todas as categorias</option>
+              <option value="Acessórios">Acessórios</option>
+              <option value="Bermuda">Bermuda</option>
+              <option value="Calça">Calça</option>
+              <option value="Camiseta">Camiseta</option>
+              <option value="Jaqueta">Jaqueta</option>
+              <option value="Legging">Legging</option>
+              <option value="Macacão">Macacão</option>
+              <option value="Regata">Regata</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Top">Top</option>
+            </select>
+            <input id="filtro-masculino-preco" type="number" min="0" step="0.01" placeholder="Preço máximo" class="p-2 border border-gray-300 rounded w-32 text-[11px]" />
+          </div>
+          <div id="produtos-masculino" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Fim Produtos por Gênero -->
+    <!-- Categorias com ícones -->
+    <section class="w-full px-2 md:px-8 py-4">
+      <!-- grid de categorias removido -->
+    </section>
+    <!-- Seção de depoimentos -->
+
+    <!-- Destaques -->
+    <!-- Seção de destaques removida conforme solicitado -->
+
+    <!-- Seção de promoções removida -->
+
+    <!-- Grid de produtos em destaque removido -->
+
+    <!-- Newsletter -->
+  </main>
+  <footer>
+    <div class="w-full flex flex-col items-center justify-center gap-2 py-6 bg-gradient-to-br from-primary via-gray-900 to-secondary text-gray-200">
+      <div class="flex flex-col items-center gap-2">
+        <img src="/imagem/Logomarca.jpeg" alt="Moovy Logo" class="w-12 h-12 rounded-xl shadow border border-gray-200 bg-white">
+        <span class="text-xl font-black tracking-wide text-secondary">Moovy Oficial</span>
+        <a href="mailto:moovycomercial2@gmail.com" class="underline hover:text-secondary text-gray-200">moovycomercial2@gmail.com</a>
+        <div class="flex gap-4 mt-2">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-pink-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm5.13.62a1.13 1.13 0 1 1-2.25 0 1.13 1.13 0 0 1 2.25 0z"/></svg>
+          </a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-red-500 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.994 2.994 0 0 0-2.112-2.112C19.413 3.5 12 3.5 12 3.5s-7.413 0-9.386.574A2.994 2.994 0 0 0 .502 6.186C0 8.16 0 12 0 12s0 3.84.502 5.814a2.994 2.994 0 0 0 2.112 2.112C4.587 20.5 12 20.5 12 20.5s7.413 0 9.386-.574a2.994 2.994 0 0 0 2.112-2.112C24 15.84 24 12 24 12s0-3.84-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-green-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12.07.07C6.13.07 1.07 5.13 1.07 11.07c0 1.95.51 3.85 1.48 5.52L.07 23.93l7.34-2.48a11.93 11.93 0 0 0 5.66 1.44c5.94 0 11-5.06 11-11 0-2.95-1.15-5.73-3.55-8.41zm-8.45 17.07c-1.77 0-3.5-.46-5.01-1.33l-.36-.21-4.36 1.47 1.47-4.36-.21-.36A9.93 9.93 0 0 1 3.07 11.07c0-5.5 4.5-9.99 10-9.99 2.54 0 4.93.99 6.73 2.79a9.93 9.93 0 0 1 2.79 6.73c0 5.5-4.5 9.99-10 9.99zm5.36-7.13c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.21-.63.07-.29-.15-1.22-.45-2.33-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.54-.88-2.11-.23-.56-.47-.48-.64-.49-.16-.01-.36-.01-.56-.01-.19 0-.51.07-.78.36-.27.29-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.19 2.11 3.23 5.12 4.39.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.7-.7 1.94-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.34z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="w-full text-center text-gray-400 mt-2 text-sm px-2 md:px-8">
+        <p>&copy; 2025 <span class="text-secondary font-bold">Moovy Oficial</span>. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Exibe o botão admin apenas com a combinação de teclas Ctrl+Shift+M na página inicial
+    document.addEventListener('keydown', function(e) {
+      if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+          document.getElementById('admin-login-btn').style.display = 'inline-block';
+        }
+      }
+    });
+    document.getElementById('admin-login-btn').addEventListener('click', function() {
+      window.location.href = 'http://localhost:3000/admin/login.html';
+    });
+  </script>
+</body>
+</html>
